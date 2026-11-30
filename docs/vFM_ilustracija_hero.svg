@@ -12,12 +12,12 @@
       }
 
       .st0, .st2 {
-        stroke: #fff7e6;
+        stroke: #FFFFFF;
         stroke-miterlimit: 10;
       }
 
       .st3 {
-        fill: #fff7e6;
+        fill: #FFFFFF;
       }
 
       .st2 {
