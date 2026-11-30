@@ -31,7 +31,7 @@
     </filter>
     <linearGradient id="linear-gradient" x1="-863.03" y1="1538.77" x2="-159.51" y2="822.18" gradientTransform="translate(3183.8648 1573.8214) scale(1.5194 1.1803)" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-      <stop offset="1" stop-color="#000"/>
+      <stop offset="1" stop-color="#111111"/>
     </linearGradient>
     <mask id="mask" x="1424.88" y="1197.49" width="2537.68" height="3085.74" maskUnits="userSpaceOnUse">
       <g class="cls-5">

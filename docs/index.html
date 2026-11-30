@@ -26,7 +26,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Russo+One&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Outfit', sans-serif; background: #242422; overflow-x: hidden; }
+  body { font-family: 'Outfit', sans-serif; background: #111111; overflow-x: hidden; }
 
   /* ---------- sticky navbar ---------- */
   .navbar {
@@ -35,7 +35,7 @@
     right: 0;
     left: 0;
     z-index: 50;
-    background-color: rgba(36, 36, 34, 0);
+    background-color: rgba(17, 17, 17, 0);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -85,8 +85,8 @@
   /* ---------- hero background ---------- */
   .gradient-wrap {
     background:
-      linear-gradient(90deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.55) 35%, rgba(0, 0, 0, 0) 75%),
-      linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.0)),
+      linear-gradient(90deg, rgba(17, 17, 17, 1) 0%, rgba(17, 17, 17, 0.55) 35%, rgba(17, 17, 17, 0) 75%),
+      linear-gradient(rgba(17, 17, 17, 0.85), rgba(17, 17, 17, 0.0)),
       url("background.png") center / cover no-repeat;
     background-attachment: fixed;
     height: 100vh;
@@ -160,7 +160,7 @@
     position: relative;
     width: 100%;
     z-index: 1;
-    background: #242422;
+    background: #111111;
   }
   .features-track {
     display: flex;
@@ -232,7 +232,7 @@
     flex-wrap: wrap;
     position: relative;
     z-index: 1;
-    background: #242422;
+    background: #111111;
   }
   .footer-cta .copy {
     display: flex;
@@ -260,7 +260,7 @@
 
   /* ---------- bottom legal bar ---------- */
   .legal-bar {
-    background: #242422;
+    background: #111111;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -352,7 +352,7 @@
 
     .gradient-wrap {
       background:
-        linear-gradient(90deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0) 80%),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.75) 0%, rgba(17, 17, 17, 0.35) 45%, rgba(17, 17, 17, 0) 80%),
         linear-gradient(230deg, var(--blue-400, #455BB4) -52.4%, var(--red-400, #8A254B) 24.09%, var(--blue-400, #455BB4) 80.52%);
     }
   }
@@ -493,7 +493,7 @@
       if (!navbar) return;
 
       const opacity = clamp(window.scrollY / 320, 0, 1);
-      navbar.style.backgroundColor = `rgba(36, 36, 34, ${opacity})`;
+      navbar.style.backgroundColor = `rgba(17, 17, 17, ${opacity})`;
     }
 
     function handleWheel(event) {
