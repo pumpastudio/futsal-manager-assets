@@ -161,10 +161,10 @@
     position: relative;
     z-index: 1;
     background: #111111;
-    padding: 97px 24px 114px;
+    padding: 80px 114px;
   }
   .game-modes-inner {
-    max-width: 1256px;
+    max-width: none;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
@@ -184,7 +184,8 @@
   }
   .game-modes-title .blue { color: #00B1FF; }
   .game-modes-title .pink { color: #FF0053; }
-  .game-modes-ball { width: 162px; height: 162px; flex: none; display: block; }
+  .game-modes-ball { width: 162px; height: 162px; flex: none; display: block; animation: ball-spin 30s linear infinite; }
+  @keyframes ball-spin { to { transform: rotate(360deg); } }
 
   .mode-cards { display: flex; flex-direction: column; gap: 35px; }
   .mode-card {
@@ -195,7 +196,7 @@
     overflow: hidden;
     color: #ffffff;
   }
-  .mode-card.ranked   { --c: #00B1FF; background: linear-gradient(-90deg, #000 25.557%, rgba(0,0,0,0) 73.527%), linear-gradient(200deg, #FF0053 15%, #00B1FF 65%); }
+  .mode-card.ranked   { --c: #00B1FF; background: linear-gradient(-90deg, #000 25.557%, rgba(0,0,0,0) 73.527%), linear-gradient(25.6deg, #00B1FF 14%, #FF0053 79%); }
   .mode-card.weekly   { --c: #FF0053; background: linear-gradient(126.94deg, #FF0053 29.039%, #242422 64.157%); }
   .mode-card.offline  { --c: #00B1FF; background: linear-gradient(136.32deg, #00B1FF 29.312%, #242422 68.164%); }
   .mode-card.practice { --c: #CD00FF; background: linear-gradient(143deg, #CD00FF 14.326%, #242422 72.611%); }
@@ -216,10 +217,10 @@
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
   }
-  .mode-player.ortiz   { left: 32.1px;  top: 32.83px; width: 302.9px;  height: 398.98px;  -webkit-mask-image: url("game-modes/ortiz-mask.svg");   mask-image: url("game-modes/ortiz-mask.svg");   -webkit-mask-position: -3.243px -8.457px;  mask-position: -3.243px -8.457px;  -webkit-mask-size: 306.143px 407.626px; mask-size: 306.143px 407.626px; }
-  .mode-player.wilhelm { left: 47.57px; top: 29.1px;  width: 267.427px; height: 402.304px; -webkit-mask-image: url("game-modes/wilhelm-mask.svg"); mask-image: url("game-modes/wilhelm-mask.svg"); -webkit-mask-position: 0 -21.113px;        mask-position: 0 -21.113px;        -webkit-mask-size: 267.427px 424.013px; mask-size: 267.427px 424.013px; }
-  .mode-player.bateria { left: 14.06px; top: 34.97px; width: 346.86px;  height: 396.912px; -webkit-mask-image: url("game-modes/bateria-mask.svg"); mask-image: url("game-modes/bateria-mask.svg"); -webkit-mask-position: -94.169px -20.805px; mask-position: -94.169px -20.805px; -webkit-mask-size: 442.112px 417.839px; mask-size: 442.112px 417.839px; }
-  .mode-player.kocic   { left: 24.01px; top: 75.89px; width: 291.456px; height: 280.569px; -webkit-mask-image: url("game-modes/kocic-mask.svg");   mask-image: url("game-modes/kocic-mask.svg");   -webkit-mask-position: 8.314px 0;          mask-position: 8.314px 0;          -webkit-mask-size: 282.678px 297.644px; mask-size: 282.678px 297.644px; }
+  .mode-player.ortiz   { left: 32.1px;  top: 32.83px; width: 302.9px;  height: 398.98px;  -webkit-mask-image: linear-gradient(#000 40.66%, transparent 100%);   mask-image: linear-gradient(#000 40.66%, transparent 100%);   -webkit-mask-position: -3.243px -8.457px;  mask-position: -3.243px -8.457px;  -webkit-mask-size: 306.143px 407.626px; mask-size: 306.143px 407.626px; }
+  .mode-player.wilhelm { left: 47.57px; top: 29.1px;  width: 267.427px; height: 402.304px; -webkit-mask-image: linear-gradient(#000 35.27%, transparent 100%); mask-image: linear-gradient(#000 35.27%, transparent 100%); -webkit-mask-position: 0 -21.113px;        mask-position: 0 -21.113px;        -webkit-mask-size: 267.427px 424.013px; mask-size: 267.427px 424.013px; }
+  .mode-player.bateria { left: 14.06px; top: 34.97px; width: 346.86px;  height: 396.912px; -webkit-mask-image: linear-gradient(#000 40.04%, transparent 100%); mask-image: linear-gradient(#000 40.04%, transparent 100%); -webkit-mask-position: -94.169px -20.805px; mask-position: -94.169px -20.805px; -webkit-mask-size: 442.112px 417.839px; mask-size: 442.112px 417.839px; }
+  .mode-player.kocic   { left: 24.01px; top: 75.89px; width: 291.456px; height: 280.569px; -webkit-mask-image: linear-gradient(#000 65.08%, transparent 100%);   mask-image: linear-gradient(#000 65.08%, transparent 100%);   -webkit-mask-position: 8.314px 0;          mask-position: 8.314px 0;          -webkit-mask-size: 282.678px 297.644px; mask-size: 282.678px 297.644px; }
 
   .mode-text {
     position: absolute;
@@ -327,7 +328,7 @@
     .hero-buttons { justify-content: flex-start; }
     .manager-illustration { width: min(440px, 80vw); max-width: none; margin: 24px 0 0; position: static; transform: none; align-self: center; z-index: 1; }
 
-    .game-modes { padding: 64px 24px 80px; }
+    .game-modes { padding: 40px 24px; }
     .game-modes-inner { gap: 48px; }
     .game-modes-title { gap: 20px; }
     .game-modes-title h2 { font-size: 40px; }
@@ -360,7 +361,7 @@
     .app-store img { height: 45px; }
     .manager-illustration { width: 430px; right: auto; top: auto; max-width: none; transform: translate(30px, -170px); }
 
-    .game-modes { padding: 56px 16px 64px; }
+    .game-modes { padding: 64px 32px 32px; }
     .game-modes-inner { gap: 32px; }
     .game-modes-title { gap: 12px; }
     .game-modes-title h2 { font-size: clamp(26px, 8vw, 32px); }
@@ -440,10 +441,10 @@
       <div class="mode-cards">
       <article class="mode-card ranked">
         <div class="mode-art" aria-hidden="true">
-          <i class="stripe" style="--x:43.69px;--y:192.24px;--w:272.42px;--r:-56.5deg;background:linear-gradient(138.67deg, #00B1FF 36.908%, rgba(0,177,255,0) 88.466%)"></i>
-          <i class="stripe" style="--x:350.86px;--y:126.9px;--w:650.61px;--r:123.5deg;background:linear-gradient(163.73deg, rgba(0,177,255,0.2) 37.219%, rgba(0,177,255,0) 94.788%)"></i>
+          <i class="stripe" style="--x:43.69px;--y:192.24px;--w:272.42px;--r:-56.5deg;background:linear-gradient(138.67deg, rgba(0,177,255,1) 36.91%, rgba(0,177,255,0.875) 43.35%, rgba(0,177,255,0.75) 49.8%, rgba(0,177,255,0.625) 56.24%, rgba(0,177,255,0.5) 62.69%, rgba(0,177,255,0.375) 69.13%, rgba(0,177,255,0.25) 75.58%, rgba(0,177,255,0.125) 82.02%, rgba(0,177,255,0) 88.47%)"></i>
+          <i class="stripe" style="--x:350.86px;--y:126.9px;--w:650.61px;--r:123.5deg;background:linear-gradient(163.73deg, rgba(0,177,255,0.2) 37.22%, rgba(0,177,255,0.175) 44.42%, rgba(0,177,255,0.15) 51.61%, rgba(0,177,255,0.125) 58.81%, rgba(0,177,255,0.1) 66%, rgba(0,177,255,0.075) 73.2%, rgba(0,177,255,0.05) 80.4%, rgba(0,177,255,0.025) 87.59%, rgba(0,177,255,0) 94.79%)"></i>
           <img class="mode-player ortiz" src="game-modes/ortiz.png" alt="">
-          <i class="stripe" style="--x:42.38px;--y:361.72px;--w:249.88px;--r:-56.5deg;background:linear-gradient(138.19deg, #FF0053 23.551%, rgba(255,0,83,0) 91.933%)"></i>
+          <i class="stripe" style="--x:42.38px;--y:361.72px;--w:249.88px;--r:-56.5deg;background:linear-gradient(138.19deg, rgba(255,0,83,1) 23.55%, rgba(255,0,83,0.875) 32.1%, rgba(255,0,83,0.75) 40.65%, rgba(255,0,83,0.625) 49.19%, rgba(255,0,83,0.5) 57.74%, rgba(255,0,83,0.375) 66.29%, rgba(255,0,83,0.25) 74.84%, rgba(255,0,83,0.125) 83.39%, rgba(255,0,83,0) 91.93%)"></i>
         </div>
         <div class="mode-text">
           <h3>RANKED<br>MATCH</h3>
@@ -452,12 +453,12 @@
       </article>
       <article class="mode-card weekly">
         <div class="mode-art" aria-hidden="true">
-          <i class="stripe" style="--x:396.13px;--y:192.15px;--w:493.39px;--r:123.5deg;background:linear-gradient(156.5deg, rgba(255,0,83,0.65) 23.68%, rgba(36,36,34,0) 86.573%)"></i>
-          <i class="stripe" style="--x:246.85px;--y:135.21px;--w:380.28px;--r:123.5deg;background:linear-gradient(149.45deg, #FF0053 23.538%, rgba(36,36,34,0) 104.79%)"></i>
-          <i class="stripe" style="--x:215.18px;--y:336.82px;--w:249.88px;--r:123.5deg;background:linear-gradient(138.07deg, #FF0053 23.538%, rgba(36,36,34,0) 104.79%)"></i>
+          <i class="stripe" style="--x:396.13px;--y:192.15px;--w:493.39px;--r:123.5deg;background:linear-gradient(156.5deg, rgba(255,0,83,0.65) 23.68%, rgba(228,5,77,0.569) 31.54%, rgba(200,9,71,0.488) 39.4%, rgba(173,14,65,0.406) 47.26%, rgba(146,18,59,0.325) 55.13%, rgba(118,23,52,0.244) 62.99%, rgba(91,27,46,0.162) 70.85%, rgba(63,32,40,0.081) 78.71%, rgba(36,36,34,0) 86.57%)"></i>
+          <i class="stripe" style="--x:246.85px;--y:135.21px;--w:380.28px;--r:123.5deg;background:linear-gradient(149.45deg, rgba(255,0,83,1) 23.54%, rgba(228,5,77,0.875) 33.69%, rgba(200,9,71,0.75) 43.85%, rgba(173,14,65,0.625) 54.01%, rgba(146,18,59,0.5) 64.16%, rgba(118,23,52,0.375) 74.32%, rgba(91,27,46,0.25) 84.48%, rgba(63,32,40,0.125) 94.63%, rgba(36,36,34,0) 104.79%)"></i>
+          <i class="stripe" style="--x:215.18px;--y:336.82px;--w:249.88px;--r:123.5deg;background:linear-gradient(138.07deg, rgba(255,0,83,1) 23.54%, rgba(228,5,77,0.875) 33.69%, rgba(200,9,71,0.75) 43.85%, rgba(173,14,65,0.625) 54.01%, rgba(146,18,59,0.5) 64.16%, rgba(118,23,52,0.375) 74.32%, rgba(91,27,46,0.25) 84.48%, rgba(63,32,40,0.125) 94.63%, rgba(36,36,34,0) 104.79%)"></i>
           <img class="mode-player wilhelm" src="game-modes/wilhelm.png" alt="">
-          <i class="stripe" style="--x:46.77px;--y:304.61px;--w:249.88px;--r:-56.5deg;background:linear-gradient(138.07deg, #FF0053 23.538%, rgba(36,36,34,0) 104.79%)"></i>
-          <i class="stripe" style="--x:25.39px;--y:181.99px;--w:315.67px;--r:-56.5deg;background:linear-gradient(144.15deg, rgba(0,0,0,0) 32.647%, #FF0053 83.911%)"></i>
+          <i class="stripe" style="--x:46.77px;--y:304.61px;--w:249.88px;--r:-56.5deg;background:linear-gradient(138.07deg, rgba(255,0,83,1) 23.54%, rgba(228,5,77,0.875) 33.69%, rgba(200,9,71,0.75) 43.85%, rgba(173,14,65,0.625) 54.01%, rgba(146,18,59,0.5) 64.16%, rgba(118,23,52,0.375) 74.32%, rgba(91,27,46,0.25) 84.48%, rgba(63,32,40,0.125) 94.63%, rgba(36,36,34,0) 104.79%)"></i>
+          <i class="stripe" style="--x:25.39px;--y:181.99px;--w:315.67px;--r:-56.5deg;background:linear-gradient(144.15deg, rgba(0,0,0,0) 32.65%, rgba(32,0,10,0.125) 39.05%, rgba(64,0,21,0.25) 45.46%, rgba(96,0,31,0.375) 51.87%, rgba(128,0,42,0.5) 58.28%, rgba(159,0,52,0.625) 64.69%, rgba(191,0,62,0.75) 71.09%, rgba(223,0,73,0.875) 77.5%, rgba(255,0,83,1) 83.91%)"></i>
         </div>
         <div class="mode-text">
           <h3>WEEKLY<br>CHALLENGE</h3>
@@ -466,12 +467,12 @@
       </article>
       <article class="mode-card offline">
         <div class="mode-art" aria-hidden="true">
-          <i class="stripe" style="--x:189.85px;--y:97.65px;--w:357.62px;--r:123.5deg;background:linear-gradient(148.24deg, #00B1FF 23.581%, rgba(36,36,34,0) 177.09%)"></i>
-          <i class="stripe" style="--x:373.05px;--y:207.11px;--w:561.01px;--r:123.5deg;background:linear-gradient(152.98deg, #00B1FF 46.751%, rgba(36,36,34,0) 129.04%)"></i>
-          <i class="stripe" style="--x:62.88px;--y:423.23px;--w:249.88px;--r:-56.5deg;background:linear-gradient(138.07deg, #00B1FF 23.538%, rgba(36,36,34,0) 104.79%)"></i>
-          <i class="stripe" style="--x:226.92px;--y:255.48px;--w:249.88px;--r:123.5deg;background:linear-gradient(138.07deg, #00B1FF 23.538%, rgba(36,36,34,0) 104.79%)"></i>
+          <i class="stripe" style="--x:189.85px;--y:97.65px;--w:357.62px;--r:123.5deg;background:linear-gradient(148.24deg, rgba(0,177,255,1) 23.58%, rgba(5,159,227,0.875) 42.77%, rgba(9,142,200,0.75) 61.96%, rgba(14,124,172,0.625) 81.15%, rgba(18,107,145,0.5) 100.34%, rgba(23,89,117,0.375) 119.52%, rgba(27,71,89,0.25) 138.71%, rgba(32,54,62,0.125) 157.9%, rgba(36,36,34,0) 177.09%)"></i>
+          <i class="stripe" style="--x:373.05px;--y:207.11px;--w:561.01px;--r:123.5deg;background:linear-gradient(152.98deg, rgba(0,177,255,1) 46.75%, rgba(5,159,227,0.875) 57.04%, rgba(9,142,200,0.75) 67.32%, rgba(14,124,172,0.625) 77.61%, rgba(18,107,145,0.5) 87.9%, rgba(23,89,117,0.375) 98.18%, rgba(27,71,89,0.25) 108.47%, rgba(32,54,62,0.125) 118.75%, rgba(36,36,34,0) 129.04%)"></i>
+          <i class="stripe" style="--x:62.88px;--y:423.23px;--w:249.88px;--r:-56.5deg;background:linear-gradient(138.07deg, rgba(0,177,255,1) 23.54%, rgba(5,159,227,0.875) 33.69%, rgba(9,142,200,0.75) 43.85%, rgba(14,124,172,0.625) 54.01%, rgba(18,107,145,0.5) 64.16%, rgba(23,89,117,0.375) 74.32%, rgba(27,71,89,0.25) 84.48%, rgba(32,54,62,0.125) 94.63%, rgba(36,36,34,0) 104.79%)"></i>
+          <i class="stripe" style="--x:226.92px;--y:255.48px;--w:249.88px;--r:123.5deg;background:linear-gradient(138.07deg, rgba(0,177,255,1) 23.54%, rgba(5,159,227,0.875) 33.69%, rgba(9,142,200,0.75) 43.85%, rgba(14,124,172,0.625) 54.01%, rgba(18,107,145,0.5) 64.16%, rgba(23,89,117,0.375) 74.32%, rgba(27,71,89,0.25) 84.48%, rgba(32,54,62,0.125) 94.63%, rgba(36,36,34,0) 104.79%)"></i>
           <img class="mode-player bateria" src="game-modes/bateria.png" alt="">
-          <i class="stripe" style="--x:22.54px;--y:186.32px;--w:305.29px;--r:-56.5deg;background:linear-gradient(144.75deg, #00B1FF 31.274%, rgba(36,36,34,0) 73.873%)"></i>
+          <i class="stripe" style="--x:22.54px;--y:186.32px;--w:305.29px;--r:-56.5deg;background:linear-gradient(144.75deg, rgba(0,177,255,1) 31.27%, rgba(5,159,227,0.875) 36.6%, rgba(9,142,200,0.75) 41.92%, rgba(14,124,172,0.625) 47.25%, rgba(18,107,145,0.5) 52.57%, rgba(23,89,117,0.375) 57.9%, rgba(27,71,89,0.25) 63.22%, rgba(32,54,62,0.125) 68.55%, rgba(36,36,34,0) 73.87%)"></i>
         </div>
         <div class="mode-text">
           <h3>OFFLINE<br>LEAGUES</h3>
@@ -480,12 +481,12 @@
       </article>
       <article class="mode-card practice">
         <div class="mode-art" aria-hidden="true">
-          <i class="stripe" style="--x:267.4px;--y:141.06px;--w:308.48px;--r:123.5deg;background:linear-gradient(143.97deg, rgba(205,0,255,0) 23.538%, rgba(36,36,34,0.85) 104.79%)"></i>
-          <i class="stripe" style="--x:420.94px;--y:129.07px;--w:746.36px;--r:123.5deg;background:linear-gradient(163.27deg, #CD00FF 23.538%, rgba(36,36,34,0) 104.79%)"></i>
-          <i class="stripe" style="--x:62.88px;--y:423.23px;--w:249.88px;--r:-56.5deg;background:linear-gradient(138.07deg, #CD7CFB 23.538%, rgba(36,36,34,0) 104.79%)"></i>
+          <i class="stripe" style="--x:267.4px;--y:141.06px;--w:308.48px;--r:123.5deg;background:linear-gradient(143.97deg, rgba(205,0,255,0) 23.54%, rgba(184,5,227,0.106) 33.69%, rgba(163,9,200,0.212) 43.85%, rgba(142,14,172,0.319) 54.01%, rgba(121,18,145,0.425) 64.16%, rgba(99,23,117,0.531) 74.32%, rgba(78,27,89,0.637) 84.48%, rgba(57,32,62,0.744) 94.63%, rgba(36,36,34,0.85) 104.79%)"></i>
+          <i class="stripe" style="--x:420.94px;--y:129.07px;--w:746.36px;--r:123.5deg;background:linear-gradient(163.27deg, rgba(205,0,255,1) 23.54%, rgba(184,5,227,0.875) 33.69%, rgba(163,9,200,0.75) 43.85%, rgba(142,14,172,0.625) 54.01%, rgba(121,18,145,0.5) 64.16%, rgba(99,23,117,0.375) 74.32%, rgba(78,27,89,0.25) 84.48%, rgba(57,32,62,0.125) 94.63%, rgba(36,36,34,0) 104.79%)"></i>
+          <i class="stripe" style="--x:62.88px;--y:423.23px;--w:249.88px;--r:-56.5deg;background:linear-gradient(138.07deg, rgba(205,124,251,1) 23.54%, rgba(184,113,224,0.875) 33.69%, rgba(163,102,197,0.75) 43.85%, rgba(142,91,170,0.625) 54.01%, rgba(121,80,143,0.5) 64.16%, rgba(99,69,115,0.375) 74.32%, rgba(78,58,88,0.25) 84.48%, rgba(57,47,61,0.125) 94.63%, rgba(36,36,34,0) 104.79%)"></i>
           <img class="mode-player kocic" src="game-modes/kocic.png" alt="">
-          <i class="stripe" style="--x:49.92px;--y:310.33px;--w:249.88px;--r:-56.5deg;background:linear-gradient(138.07deg, #CD00FF 23.538%, rgba(36,36,34,0) 104.79%)"></i>
-          <i class="stripe" style="--x:-7.71px;--y:232px;--w:469.2px;--r:-56.5deg;background:linear-gradient(155.65deg, #CD00FF 23.713%, rgba(36,36,34,0) 93.157%)"></i>
+          <i class="stripe" style="--x:49.92px;--y:310.33px;--w:249.88px;--r:-56.5deg;background:linear-gradient(138.07deg, rgba(205,0,255,1) 23.54%, rgba(184,5,227,0.875) 33.69%, rgba(163,9,200,0.75) 43.85%, rgba(142,14,172,0.625) 54.01%, rgba(121,18,145,0.5) 64.16%, rgba(99,23,117,0.375) 74.32%, rgba(78,27,89,0.25) 84.48%, rgba(57,32,62,0.125) 94.63%, rgba(36,36,34,0) 104.79%)"></i>
+          <i class="stripe" style="--x:-7.71px;--y:232px;--w:469.2px;--r:-56.5deg;background:linear-gradient(155.65deg, rgba(205,0,255,1) 23.71%, rgba(184,5,227,0.875) 32.39%, rgba(163,9,200,0.75) 41.07%, rgba(142,14,172,0.625) 49.75%, rgba(121,18,145,0.5) 58.43%, rgba(99,23,117,0.375) 67.12%, rgba(78,27,89,0.25) 75.8%, rgba(57,32,62,0.125) 84.48%, rgba(36,36,34,0) 93.16%)"></i>
         </div>
         <div class="mode-text">
           <h3>PRACTICE<br>MATCH</h3>
