@@ -154,73 +154,89 @@
     z-index: 2;
   }
 
-  /* ---------- feature sections container (auto horizontal motion on scroll) ---------- */
-  .features-scroll-container {
-    overflow: hidden;
+  html { scroll-behavior: smooth; }
+
+  /* ---------- game modes section ---------- */
+  .game-modes {
     position: relative;
-    width: 100%;
     z-index: 1;
     background: #111111;
+    padding: 97px 24px 114px;
   }
-  .features-track {
-    display: flex;
-    width: max-content;
-    will-change: transform;
-    transition: transform 0.12s linear;
-  }
-  .features-scroll-container::-webkit-scrollbar {
-    display: none;
-  }
-  .features-scroll-container {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  html {
-    scroll-behavior: smooth;
-  }
-
-  /* ---------- feature sections (shared device mockup) ---------- */
-  .feature {
+  .game-modes-inner {
+    max-width: 1256px;
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    gap: 24px;
-    padding: 200px 114px 80px;
-    min-width: 100vw;
-    flex-shrink: 0;
+    gap: 80px;
   }
-  .feature .device {
-    margin-top: 0;
-    align-self: flex-start;
+  .game-modes-title {
+    display: flex;
+    align-items: center;
+    gap: 32px;
   }
-  .feature-image {
-    width: min(560px, 60vw);
-    height: auto;
-    align-self: flex-start;
-    display: block;
+  .game-modes-title h2 {
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 64px;
+    line-height: normal;
+    max-width: 655px;
   }
-  .device {
-    position: relative;
-    width: 321px;
-    height: 651.106px;
-    transform: rotate(-90deg) scale(0.72);
-    transform-origin: center;
-    margin-left: 74px;
-    flex: none;
-  }
-  .device img.layer { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .device .screen {
-    position: absolute; top: 0.82%; left: 5.79%; right: 5.79%; bottom: 0.82%;
-    display: flex; align-items: center; justify-content: center; overflow: hidden;
-  }
-  .device .screen img { width: 100%; transform: rotate(90deg); border-radius: 18px; }
+  .game-modes-title .blue { color: #00B1FF; }
+  .game-modes-title .pink { color: #FF0053; }
+  .game-modes-ball { width: 162px; height: 162px; flex: none; display: block; }
 
-  .feature h2 {
-    text-align: right; color: #fff7e6; font-weight: 800; font-size: 64px; line-height: 1.05;
-    max-width: none; width: 100%; align-self: flex-end;
+  .mode-cards { display: flex; flex-direction: column; gap: 35px; }
+  .mode-card {
+    position: relative;
+    height: 432px;
+    border: 1.464px solid var(--c);
+    border-radius: 11.715px;
+    overflow: hidden;
+    color: #ffffff;
   }
-  .feature h2 .accent { color: #FF0053; }
+  .mode-card.ranked   { --c: #00B1FF; background: linear-gradient(-90deg, #000 25.557%, rgba(0,0,0,0) 73.527%), linear-gradient(200deg, #FF0053 15%, #00B1FF 65%); }
+  .mode-card.weekly   { --c: #FF0053; background: linear-gradient(126.94deg, #FF0053 29.039%, #242422 64.157%); }
+  .mode-card.offline  { --c: #00B1FF; background: linear-gradient(136.32deg, #00B1FF 29.312%, #242422 68.164%); }
+  .mode-card.practice { --c: #CD00FF; background: linear-gradient(143deg, #CD00FF 14.326%, #242422 72.611%); }
+
+  .mode-art { position: absolute; inset: 0; pointer-events: none; }
+  /* diagonal stripes: --x/--y = stripe centre, --w = length, --r = rotation */
+  .stripe {
+    position: absolute;
+    left: calc(var(--x) - var(--w) / 2);
+    top: calc(var(--y) - 15.545px);
+    width: var(--w);
+    height: 31.091px;
+    transform: rotate(var(--r));
+  }
+  .mode-player {
+    position: absolute;
+    object-fit: cover;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+  .mode-player.ortiz   { left: 32.1px;  top: 32.83px; width: 302.9px;  height: 398.98px;  -webkit-mask-image: url("game-modes/ortiz-mask.svg");   mask-image: url("game-modes/ortiz-mask.svg");   -webkit-mask-position: -3.243px -8.457px;  mask-position: -3.243px -8.457px;  -webkit-mask-size: 306.143px 407.626px; mask-size: 306.143px 407.626px; }
+  .mode-player.wilhelm { left: 47.57px; top: 29.1px;  width: 267.427px; height: 402.304px; -webkit-mask-image: url("game-modes/wilhelm-mask.svg"); mask-image: url("game-modes/wilhelm-mask.svg"); -webkit-mask-position: 0 -21.113px;        mask-position: 0 -21.113px;        -webkit-mask-size: 267.427px 424.013px; mask-size: 267.427px 424.013px; }
+  .mode-player.bateria { left: 14.06px; top: 34.97px; width: 346.86px;  height: 396.912px; -webkit-mask-image: url("game-modes/bateria-mask.svg"); mask-image: url("game-modes/bateria-mask.svg"); -webkit-mask-position: -94.169px -20.805px; mask-position: -94.169px -20.805px; -webkit-mask-size: 442.112px 417.839px; mask-size: 442.112px 417.839px; }
+  .mode-player.kocic   { left: 24.01px; top: 75.89px; width: 291.456px; height: 280.569px; -webkit-mask-image: url("game-modes/kocic-mask.svg");   mask-image: url("game-modes/kocic-mask.svg");   -webkit-mask-position: 8.314px 0;          mask-position: 8.314px 0;          -webkit-mask-size: 282.678px 297.644px; mask-size: 282.678px 297.644px; }
+
+  .mode-text {
+    position: absolute;
+    top: 23.431px;
+    right: 23.431px;
+    width: min(594px, 50%);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .mode-text h3 {
+    font-family: 'Russo One', sans-serif;
+    font-weight: 400;
+    font-size: 32px;
+    line-height: normal;
+  }
+  .mode-text p { font-weight: 300; font-size: 20px; line-height: normal; }
 
   /* ---------- footer CTA ---------- */
   .footer-cta {
@@ -311,9 +327,14 @@
     .hero-buttons { justify-content: flex-start; }
     .manager-illustration { width: min(440px, 80vw); max-width: none; margin: 24px 0 0; position: static; transform: none; align-self: center; z-index: 1; }
 
-    .feature { flex-direction: column; padding: 50px 24px; gap: 12px; }
-    .feature-image { width: 72vw; }
-    .feature h2 { text-align: right; font-size: 26px; width: 100%; }
+    .game-modes { padding: 64px 24px 80px; }
+    .game-modes-inner { gap: 48px; }
+    .game-modes-title { gap: 20px; }
+    .game-modes-title h2 { font-size: 40px; }
+    .game-modes-ball { width: 110px; height: 110px; }
+    .mode-text { width: 46%; }
+    .mode-text h3 { font-size: 26px; }
+    .mode-text p { font-size: 17px; }
 
     .footer-cta { flex-direction: column-reverse; padding: 50px 24px; text-align: left; gap: 8px; }
     .footer-cta .copy { align-items: flex-start; gap: 32px; }
@@ -339,11 +360,17 @@
     .app-store img { height: 45px; }
     .manager-illustration { width: 430px; right: auto; top: auto; max-width: none; transform: translate(30px, -170px); }
 
-    .features-scroll-container { overflow: hidden; margin-top: 0; }
-    .features-track { width: max-content; flex-direction: row; transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
-    .feature { min-width: 100vw; padding: 144px 32px 56px; gap: 32px; }
-    .feature-image { width: 72vw; }
-    .feature h2 { text-align: right; font-size: clamp(22px, 7vw, 26px); line-height: 1.15; }
+    .game-modes { padding: 56px 16px 64px; }
+    .game-modes-inner { gap: 32px; }
+    .game-modes-title { gap: 12px; }
+    .game-modes-title h2 { font-size: clamp(26px, 8vw, 32px); }
+    .game-modes-ball { width: 72px; height: 72px; }
+    .mode-cards { gap: 20px; }
+    .mode-card { height: 260px; }
+    .mode-art { transform: scale(0.6); transform-origin: top left; width: 166.67%; height: 166.67%; }
+    .mode-text { top: 16px; right: 14px; width: 48%; gap: 10px; }
+    .mode-text h3 { font-size: 20px; }
+    .mode-text p { font-size: 14px; }
 
     .footer-cta { gap: 8px; padding: 24px 32px 64px; }
     .footer-cta .copy { gap: 24px; width: 100%; }
@@ -403,28 +430,71 @@
 
   </div>
 
-  <!-- FEATURES HORIZONTAL SCROLL CONTAINER -->
-    <div class="features-scroll-container">
-      <div class="features-track">
-        <!-- FEATURE 1 -->
-        <section class="feature">
-          <img class="feature-image" src="iPhone-12.svg" alt="vFutsal Manager app screen">
-          <h2>COMPETE AGAINST<br><span class="accent">MANAGERS</span> <span class="accent">WORLDWIDE</span></h2>
-        </section>
-
-        <!-- FEATURE 2 -->
-        <section class="feature">
-          <img class="feature-image" src="iPhone 12 Pro Max.svg" alt="vFutsal Manager app screen">
-          <h2>BUILD YOUR TEAM<br>WITH <span class="accent">REAL PLAYERS</span></h2>
-        </section>
-
-        <!-- FEATURE 3 -->
-        <section class="feature">
-          <img class="feature-image" src="iPhone 12 Pro Max.svg" alt="vFutsal Manager app screen">
-          <h2>WATCH YOUR TACTICS<br><span class="accent">COME TO LIFE</span></h2>
-        </section>
+  <!-- GAME MODES -->
+  <section class="game-modes">
+    <div class="game-modes-inner">
+      <div class="game-modes-title">
+        <h2>Experience futsal in <span class="blue">4</span> different <span class="pink">game modes</span></h2>
+        <img class="game-modes-ball" src="game-modes/ball.svg" alt="">
+      </div>
+      <div class="mode-cards">
+      <article class="mode-card ranked">
+        <div class="mode-art" aria-hidden="true">
+          <i class="stripe" style="--x:43.69px;--y:192.24px;--w:272.42px;--r:-56.5deg;background:linear-gradient(138.67deg, #00B1FF 36.908%, rgba(0,177,255,0) 88.466%)"></i>
+          <i class="stripe" style="--x:350.86px;--y:126.9px;--w:650.61px;--r:123.5deg;background:linear-gradient(163.73deg, rgba(0,177,255,0.2) 37.219%, rgba(0,177,255,0) 94.788%)"></i>
+          <img class="mode-player ortiz" src="game-modes/ortiz.png" alt="">
+          <i class="stripe" style="--x:42.38px;--y:361.72px;--w:249.88px;--r:-56.5deg;background:linear-gradient(138.19deg, #FF0053 23.551%, rgba(255,0,83,0) 91.933%)"></i>
+        </div>
+        <div class="mode-text">
+          <h3>RANKED<br>MATCH</h3>
+          <p>Play against other managers and compete to become the best!</p>
+        </div>
+      </article>
+      <article class="mode-card weekly">
+        <div class="mode-art" aria-hidden="true">
+          <i class="stripe" style="--x:396.13px;--y:192.15px;--w:493.39px;--r:123.5deg;background:linear-gradient(156.5deg, rgba(255,0,83,0.65) 23.68%, rgba(36,36,34,0) 86.573%)"></i>
+          <i class="stripe" style="--x:246.85px;--y:135.21px;--w:380.28px;--r:123.5deg;background:linear-gradient(149.45deg, #FF0053 23.538%, rgba(36,36,34,0) 104.79%)"></i>
+          <i class="stripe" style="--x:215.18px;--y:336.82px;--w:249.88px;--r:123.5deg;background:linear-gradient(138.07deg, #FF0053 23.538%, rgba(36,36,34,0) 104.79%)"></i>
+          <img class="mode-player wilhelm" src="game-modes/wilhelm.png" alt="">
+          <i class="stripe" style="--x:46.77px;--y:304.61px;--w:249.88px;--r:-56.5deg;background:linear-gradient(138.07deg, #FF0053 23.538%, rgba(36,36,34,0) 104.79%)"></i>
+          <i class="stripe" style="--x:25.39px;--y:181.99px;--w:315.67px;--r:-56.5deg;background:linear-gradient(144.15deg, rgba(0,0,0,0) 32.647%, #FF0053 83.911%)"></i>
+        </div>
+        <div class="mode-text">
+          <h3>WEEKLY<br>CHALLENGE</h3>
+          <p>Go on a winning streak and claim weekly rewards!</p>
+        </div>
+      </article>
+      <article class="mode-card offline">
+        <div class="mode-art" aria-hidden="true">
+          <i class="stripe" style="--x:189.85px;--y:97.65px;--w:357.62px;--r:123.5deg;background:linear-gradient(148.24deg, #00B1FF 23.581%, rgba(36,36,34,0) 177.09%)"></i>
+          <i class="stripe" style="--x:373.05px;--y:207.11px;--w:561.01px;--r:123.5deg;background:linear-gradient(152.98deg, #00B1FF 46.751%, rgba(36,36,34,0) 129.04%)"></i>
+          <i class="stripe" style="--x:62.88px;--y:423.23px;--w:249.88px;--r:-56.5deg;background:linear-gradient(138.07deg, #00B1FF 23.538%, rgba(36,36,34,0) 104.79%)"></i>
+          <i class="stripe" style="--x:226.92px;--y:255.48px;--w:249.88px;--r:123.5deg;background:linear-gradient(138.07deg, #00B1FF 23.538%, rgba(36,36,34,0) 104.79%)"></i>
+          <img class="mode-player bateria" src="game-modes/bateria.png" alt="">
+          <i class="stripe" style="--x:22.54px;--y:186.32px;--w:305.29px;--r:-56.5deg;background:linear-gradient(144.75deg, #00B1FF 31.274%, rgba(36,36,34,0) 73.873%)"></i>
+        </div>
+        <div class="mode-text">
+          <h3>OFFLINE<br>LEAGUES</h3>
+          <p>Grind through divisions and steer your squad to the peak of futsal.</p>
+        </div>
+      </article>
+      <article class="mode-card practice">
+        <div class="mode-art" aria-hidden="true">
+          <i class="stripe" style="--x:267.4px;--y:141.06px;--w:308.48px;--r:123.5deg;background:linear-gradient(143.97deg, rgba(205,0,255,0) 23.538%, rgba(36,36,34,0.85) 104.79%)"></i>
+          <i class="stripe" style="--x:420.94px;--y:129.07px;--w:746.36px;--r:123.5deg;background:linear-gradient(163.27deg, #CD00FF 23.538%, rgba(36,36,34,0) 104.79%)"></i>
+          <i class="stripe" style="--x:62.88px;--y:423.23px;--w:249.88px;--r:-56.5deg;background:linear-gradient(138.07deg, #CD7CFB 23.538%, rgba(36,36,34,0) 104.79%)"></i>
+          <img class="mode-player kocic" src="game-modes/kocic.png" alt="">
+          <i class="stripe" style="--x:49.92px;--y:310.33px;--w:249.88px;--r:-56.5deg;background:linear-gradient(138.07deg, #CD00FF 23.538%, rgba(36,36,34,0) 104.79%)"></i>
+          <i class="stripe" style="--x:-7.71px;--y:232px;--w:469.2px;--r:-56.5deg;background:linear-gradient(155.65deg, #CD00FF 23.713%, rgba(36,36,34,0) 93.157%)"></i>
+        </div>
+        <div class="mode-text">
+          <h3>PRACTICE<br>MATCH</h3>
+          <p>Test tactics against random AI team.</p>
+        </div>
+      </article>
       </div>
     </div>
+  </section>
 
   <!-- FOOTER CTA -->
     <section class="footer-cta">
@@ -460,118 +530,16 @@
   </div>
 
   <script>
-    const scrollContainer = document.querySelector('.features-scroll-container');
-    const featuresTrack = document.querySelector('.features-track');
     const navbar = document.querySelector('.navbar');
-    let horizontalOffset = 0;
-
-    function clamp(value, min, max) {
-      return Math.min(Math.max(value, min), max);
-    }
-
-    let mobileSlideIndex = 0;
-
-    function applyMobileSlide() {
-      if (!featuresTrack) return;
-      featuresTrack.style.transform = `translateX(-${mobileSlideIndex * 100}vw)`;
-    }
-
-    function updateFeatureTrack() {
-      if (!scrollContainer || !featuresTrack) return;
-
-      if (window.matchMedia('(max-width: 600px)').matches) {
-        applyMobileSlide();
-        return;
-      }
-
-      const maxDistance = Math.max(0, featuresTrack.scrollWidth - scrollContainer.clientWidth);
-      const translateX = -clamp(horizontalOffset, 0, maxDistance);
-      featuresTrack.style.transform = `translateX(${translateX}px)`;
-    }
 
     function updateNavbar() {
       if (!navbar) return;
-
-      const opacity = clamp(window.scrollY / 320, 0, 1);
+      const opacity = Math.min(Math.max(window.scrollY / 320, 0), 1);
       navbar.style.backgroundColor = `rgba(17, 17, 17, ${opacity})`;
     }
 
-    function handleWheel(event) {
-      if (!scrollContainer || !featuresTrack) return;
-      if (window.matchMedia('(max-width: 600px)').matches) return;
-
-      const rect = scrollContainer.getBoundingClientRect();
-      const sectionVisibleEnough = rect.top <= 20 && rect.bottom >= window.innerHeight * 0.8;
-
-      if (!sectionVisibleEnough) return;
-
-      const maxDistance = Math.max(0, featuresTrack.scrollWidth - scrollContainer.clientWidth);
-      const scrollDelta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
-      const nextOffset = clamp(horizontalOffset + scrollDelta * 0.8, 0, maxDistance);
-
-      if (nextOffset === horizontalOffset) return;
-
-      event.preventDefault();
-      horizontalOffset = nextOffset;
-      updateFeatureTrack();
-    }
-
-    window.addEventListener('wheel', handleWheel, { passive: false });
     window.addEventListener('scroll', updateNavbar);
-    window.addEventListener('resize', updateFeatureTrack);
-    updateFeatureTrack();
     updateNavbar();
-
-    // ---------- mobile: auto-advance the whole feature section after a delay ----------
-    (function setupMobileFeatureAutoplay() {
-      if (!scrollContainer || !featuresTrack) return;
-
-      const isMobile = () => window.matchMedia('(max-width: 600px)').matches;
-      const slideCount = document.querySelectorAll('.feature').length;
-      const AUTOPLAY_START_DELAY = 2500;
-      const AUTOPLAY_INTERVAL = 3000;
-
-      let autoplayTimer = null;
-      let startTimer = null;
-
-      function stopAutoplay() {
-        clearTimeout(startTimer);
-        clearInterval(autoplayTimer);
-        startTimer = null;
-        autoplayTimer = null;
-      }
-
-      function startAutoplay() {
-        stopAutoplay();
-        startTimer = setTimeout(() => {
-          autoplayTimer = setInterval(() => {
-            if (!isMobile()) { stopAutoplay(); return; }
-            mobileSlideIndex = (mobileSlideIndex + 1) % slideCount;
-            applyMobileSlide();
-          }, AUTOPLAY_INTERVAL);
-        }, AUTOPLAY_START_DELAY);
-      }
-
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!isMobile()) { stopAutoplay(); return; }
-          if (entry.isIntersecting) {
-            startAutoplay();
-          } else {
-            stopAutoplay();
-          }
-        });
-      }, { threshold: 0.6 });
-
-      observer.observe(scrollContainer);
-
-      window.addEventListener('resize', () => {
-        if (!isMobile()) {
-          stopAutoplay();
-          mobileSlideIndex = 0;
-        }
-      });
-    })();
   </script>
 
 </body>
