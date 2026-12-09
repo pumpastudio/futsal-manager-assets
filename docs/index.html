@@ -142,6 +142,12 @@
   .google-play img { height: 62px; width: auto; display: block; object-fit: contain; }
   .app-store { display: block; }
   .app-store img { height: 62px; width: auto; display: block; }
+  .gradient-text {
+    background: var(--new-gradient, linear-gradient(237deg, #36C1FF -64.05%, #FF538B 23.42%, #36C1FF 87.95%));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
   .manager-illustration {
     width: 560px;
     max-width: 47vw;
@@ -161,7 +167,7 @@
     position: relative;
     z-index: 1;
     background: #111111;
-    padding: 80px 114px;
+    height: 325vh; /* scroll track: 3/4 of a screen of scrolling per mode */
   }
   .game-modes-inner {
     max-width: none;
@@ -172,7 +178,7 @@
   }
   .game-modes-title {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 32px;
   }
   .game-modes-title h2 {
@@ -181,64 +187,85 @@
     font-size: 64px;
     line-height: normal;
     max-width: 655px;
+    /* width does not depend on the ball, so ball size can follow text height without a resize loop */
+    flex: none;
+    width: min(655px, calc(100% - 194px));
   }
   .game-modes-title .blue { color: #00B1FF; }
   .game-modes-title .pink { color: #FF0053; }
-  .game-modes-ball { width: 162px; height: 162px; flex: none; display: block; animation: ball-spin 30s linear infinite; }
-  @keyframes ball-spin { to { transform: rotate(360deg); } }
+  /* desktop: ball spans from the cap top of the first line to the baseline of the last (size set by script) */
+  .game-modes-ball { width: var(--ball-size, 125px); height: var(--ball-size, 125px); margin-top: 19px; flex: none; display: block; }
 
-  .mode-cards { display: flex; flex-direction: column; gap: 35px; }
-  .mode-card {
-    position: relative;
-    height: 432px;
-    border: 1.464px solid var(--c);
-    border-radius: 11.715px;
+  /* scroll-driven modes: the stage stays pinned while the section scrolls by;
+     every quarter of the scroll fades to the next mode (player, text, colour). */
+  .gm-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
     overflow: hidden;
-    color: #ffffff;
+    padding: 130px 128px 0;
   }
-  .mode-card.ranked   { --c: #00B1FF; background: linear-gradient(-90deg, #000 25.557%, rgba(0,0,0,0) 73.527%), linear-gradient(25.6deg, #00B1FF 14%, #FF0053 79%); }
-  .mode-card.weekly   { --c: #FF0053; background: linear-gradient(126.94deg, #FF0053 29.039%, #242422 64.157%); }
-  .mode-card.offline  { --c: #00B1FF; background: linear-gradient(136.32deg, #00B1FF 29.312%, #242422 68.164%); }
-  .mode-card.practice { --c: #CD00FF; background: linear-gradient(143deg, #CD00FF 14.326%, #242422 72.611%); }
+  .gm-bg { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
+  .gm-bg.is-active { opacity: 1; }
+  .gm-bg.ranked   { background: linear-gradient(225.29deg, #FF0053 23.42%, #00B1FF 87.95%); }
+  .gm-bg.weekly   { background: #FF0053; }
+  .gm-bg.offline  { background: #00B1FF; }
+  .gm-bg.practice { background: #CD00FF; }
+  /* black gradient that stays in place over the colour */
+  .gm-shade { position: absolute; inset: 0; background: linear-gradient(162.68deg, #111111 30.94%, rgba(17, 17, 17, 0) 81.4%); }
+  /* last mode only: players fade into the purple at the bottom, so the section ends without a hard edge */
+  .gm-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 160px; z-index: 2; pointer-events: none; background: linear-gradient(rgba(205, 0, 255, 0), #CD00FF); opacity: 0; transition: opacity 1.2s ease; }
+  .gm-stage[data-mode="3"] .gm-fade { opacity: 1; }
+  .gm-stage .game-modes-inner { position: relative; z-index: 1; height: 100%; gap: 40px; }
+  @media (min-width: 901px) {
+    .gm-stage .game-modes-title h2 { font-size: 48px; width: min(492px, calc(100% - 150px)); }
+    .gm-stage .game-modes-ball { margin-top: 14px; }
+  }
 
-  .mode-art { position: absolute; inset: 0; pointer-events: none; }
-  /* diagonal stripes: --x/--y = stripe centre, --w = length, --r = rotation */
-  .stripe {
-    position: absolute;
-    left: calc(var(--x) - var(--w) / 2);
-    top: calc(var(--y) - 15.545px);
-    width: var(--w);
-    height: 31.091px;
-    transform: rotate(var(--r));
-  }
-  .mode-player {
-    position: absolute;
-    object-fit: cover;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-  }
-  .mode-player.ortiz   { left: 32.1px;  top: 32.83px; width: 302.9px;  height: 398.98px;  -webkit-mask-image: linear-gradient(#000 40.66%, transparent 100%);   mask-image: linear-gradient(#000 40.66%, transparent 100%);   -webkit-mask-position: -3.243px -8.457px;  mask-position: -3.243px -8.457px;  -webkit-mask-size: 306.143px 407.626px; mask-size: 306.143px 407.626px; }
-  .mode-player.wilhelm { left: 47.57px; top: 29.1px;  width: 267.427px; height: 402.304px; -webkit-mask-image: linear-gradient(#000 35.27%, transparent 100%); mask-image: linear-gradient(#000 35.27%, transparent 100%); -webkit-mask-position: 0 -21.113px;        mask-position: 0 -21.113px;        -webkit-mask-size: 267.427px 424.013px; mask-size: 267.427px 424.013px; }
-  .mode-player.bateria { left: 14.06px; top: 34.97px; width: 346.86px;  height: 396.912px; -webkit-mask-image: linear-gradient(#000 40.04%, transparent 100%); mask-image: linear-gradient(#000 40.04%, transparent 100%); -webkit-mask-position: -94.169px -20.805px; mask-position: -94.169px -20.805px; -webkit-mask-size: 442.112px 417.839px; mask-size: 442.112px 417.839px; }
-  .mode-player.kocic   { left: 24.01px; top: 75.89px; width: 291.456px; height: 280.569px; -webkit-mask-image: linear-gradient(#000 65.08%, transparent 100%);   mask-image: linear-gradient(#000 65.08%, transparent 100%);   -webkit-mask-position: 8.314px 0;          mask-position: 8.314px 0;          -webkit-mask-size: 282.678px 297.644px; mask-size: 282.678px 297.644px; }
-
-  .mode-text {
-    position: absolute;
-    top: 23.431px;
-    right: 23.431px;
-    width: min(594px, 50%);
+  .gm-slides { display: grid; grid-template-columns: minmax(0, 1fr); flex: 1; min-height: 0; }
+  .gm-slide {
+    grid-area: 1 / 1;
     display: flex;
-    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
     gap: 24px;
+    min-height: 0;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+    pointer-events: none;
   }
-  .mode-text h3 {
-    font-family: 'Russo One', sans-serif;
-    font-weight: 400;
-    font-size: 32px;
-    line-height: normal;
+  .gm-slide.is-active { opacity: 1; }
+  /* player box = the Figma mask group (--w x --h), image placed inside it, faded out towards the bottom */
+  .gm-player {
+    position: relative;
+    flex: none;
+    /* may run past the bottom of the screen: the bottom is faded out anyway */
+    height: min(calc(var(--h) * 1.6px), calc(var(--h) / 606 * 125%));
+    aspect-ratio: var(--w) / var(--h);
+    -webkit-mask-image: linear-gradient(#000 var(--fade), transparent 100%);
+    mask-image: linear-gradient(#000 var(--fade), transparent 100%);
   }
-  .mode-text p { font-weight: 300; font-size: 20px; line-height: normal; }
+  .gm-player img { position: absolute; left: var(--l); top: var(--t); width: var(--iw); height: var(--ih); object-fit: cover; }
+  .gm-player.ortiz   { --w: 402.556; --h: 536;     --l: 1.059%;  --t: 2.075%; --iw: 98.94%;  --ih: 97.88%; --fade: 40.66%; }
+  .gm-player.wilhelm { --w: 382;     --h: 605.671; --l: 0%;      --t: 4.979%; --iw: 100%;    --ih: 94.88%; --fade: 35.27%; }
+  .gm-player.bateria { --w: 617.925; --h: 584;     --l: 21.30%;  --t: 4.979%; --iw: 78.45%;  --ih: 94.99%; --fade: 40.04%; }
+  .gm-player.kocic   { --w: 515.678; --h: 542.978; --l: -2.941%; --t: 0%;     --iw: 103.10%; --ih: 94.26%; --fade: 65.08%; }
 
+  /* pull the player in towards the text (text stays on top) */
+  .gm-player { margin-right: -48px; }
+  .gm-text { position: relative; z-index: 1; flex: none; width: 306px; padding-top: 16px; display: flex; flex-direction: column; gap: 24px; color: #ffffff; }
+  .gm-text h3 { font-family: 'Russo One', sans-serif; font-weight: 400; font-size: 32px; line-height: normal; }
+  .gm-text p { font-weight: 300; font-size: 20px; line-height: normal; }
+
+  @media (max-width: 900px) {
+    .gm-stage { padding: 96px 24px 0; }
+    .gm-slide { flex-direction: column; justify-content: flex-start; align-items: center; gap: 16px; }
+    .gm-text { order: -1; width: 100%; padding-top: 0; gap: 10px; }
+    .gm-text h3 { font-size: 24px; }
+    .gm-text p { font-size: 17px; }
+    .gm-player { height: auto; width: calc(var(--w) / 470 * min(100%, 520px)); margin-right: 0; }
+  }
   /* ---------- footer CTA ---------- */
   .footer-cta {
     display: flex;
@@ -249,7 +276,8 @@
     flex-wrap: wrap;
     position: relative;
     z-index: 1;
-    background: #111111;
+    /* continues the purple of the last game mode, then fades to the page black */
+    background: linear-gradient(180deg, #CD00FF 0, #111111 420px);
   }
   .footer-cta .copy {
     display: flex;
@@ -328,14 +356,10 @@
     .hero-buttons { justify-content: flex-start; }
     .manager-illustration { width: min(440px, 80vw); max-width: none; margin: 24px 0 0; position: static; transform: none; align-self: center; z-index: 1; }
 
-    .game-modes { padding: 40px 24px; }
     .game-modes-inner { gap: 48px; }
-    .game-modes-title { gap: 20px; }
-    .game-modes-title h2 { font-size: 40px; }
-    .game-modes-ball { width: 110px; height: 110px; }
-    .mode-text { width: 46%; }
-    .mode-text h3 { font-size: 26px; }
-    .mode-text p { font-size: 17px; }
+    .game-modes-title { gap: 20px; align-items: center; }
+    .game-modes-title h2 { font-size: 40px; flex: 0 1 auto; width: auto; }
+    .game-modes-ball { width: 110px; height: 110px; margin-top: 0; }
 
     .footer-cta { flex-direction: column-reverse; padding: 50px 24px; text-align: left; gap: 8px; }
     .footer-cta .copy { align-items: flex-start; gap: 32px; }
@@ -361,17 +385,11 @@
     .app-store img { height: 45px; }
     .manager-illustration { width: 430px; right: auto; top: auto; max-width: none; transform: translate(30px, -170px); }
 
-    .game-modes { padding: 64px 32px 32px; }
     .game-modes-inner { gap: 32px; }
-    .game-modes-title { gap: 12px; }
+    .game-modes-title { gap: 12px; align-items: flex-start; }
     .game-modes-title h2 { font-size: clamp(26px, 8vw, 32px); }
-    .game-modes-ball { width: 72px; height: 72px; }
-    .mode-cards { gap: 20px; }
-    .mode-card { height: 260px; }
-    .mode-art { transform: scale(0.6); transform-origin: top left; width: 166.67%; height: 166.67%; }
-    .mode-text { top: 16px; right: 14px; width: 48%; gap: 10px; }
-    .mode-text h3 { font-size: 20px; }
-    .mode-text p { font-size: 14px; }
+    .game-modes-title .pink { display: block; white-space: nowrap; }
+    .game-modes-ball { width: 72px; height: 72px; margin-top: calc(0.29 * clamp(26px, 8vw, 32px)); }
 
     .footer-cta { gap: 8px; padding: 24px 32px 64px; }
     .footer-cta .copy { gap: 24px; width: 100%; }
@@ -409,7 +427,7 @@
     <!-- HERO -->
     <section class="hero-content">
       <div class="hero-text">
-        <h1>Futsal Like<br>Never Before</h1>
+        <h1><span class="gradient-text">Futsal</span> Like<br>Never Before</h1>
         <p class="sub">Compete in ranked matches and build a club that wins.</p>
         <div class="hero-buttons">
           <a href="https://commons.wikimedia.org/wiki/File:Download_on_the_App_Store_Badge.svg" class="app-store" target="_blank" rel="noopener noreferrer">
@@ -427,67 +445,49 @@
 
   <!-- GAME MODES -->
   <section class="game-modes">
-    <div class="game-modes-inner">
-      <div class="game-modes-title">
-        <h2>Experience futsal in <span class="blue">4</span> different <span class="pink">game modes</span></h2>
-        <img class="game-modes-ball" src="game-modes/ball.svg" alt="">
+    <div class="gm-stage" data-mode="0">
+      <div class="gm-bg ranked is-active"></div>
+      <div class="gm-bg weekly"></div>
+      <div class="gm-bg offline"></div>
+      <div class="gm-bg practice"></div>
+      <div class="gm-shade"></div>
+      <div class="game-modes-inner">
+        <div class="game-modes-title">
+          <h2>Experience futsal in <span class="blue">4</span> different <span class="pink">game modes</span></h2>
+          <img class="game-modes-ball" src="game-modes/ball.svg" alt="">
+        </div>
+        <div class="gm-slides">
+          <article class="gm-slide is-active">
+            <div class="gm-player ortiz"><img src="game-modes/ortiz.png" alt=""></div>
+            <div class="gm-text">
+              <h3>RANKED<br>MATCH</h3>
+              <p>Play against other managers and compete to become the best!</p>
+            </div>
+          </article>
+          <article class="gm-slide">
+            <div class="gm-player wilhelm"><img src="game-modes/wilhelm.png" alt=""></div>
+            <div class="gm-text">
+              <h3>WEEKLY<br>CHALLENGE</h3>
+              <p>Go on a winning streak and claim weekly rewards!</p>
+            </div>
+          </article>
+          <article class="gm-slide">
+            <div class="gm-player bateria"><img src="game-modes/bateria.png" alt=""></div>
+            <div class="gm-text">
+              <h3>OFFLINE<br>LEAGUES</h3>
+              <p>Grind through divisions and steer your squad to the peak of futsal.</p>
+            </div>
+          </article>
+          <article class="gm-slide">
+            <div class="gm-player kocic"><img src="game-modes/kocic.png" alt=""></div>
+            <div class="gm-text">
+              <h3>PRACTICE<br>MATCH</h3>
+              <p>Test tactics against random AI team.</p>
+            </div>
+          </article>
+        </div>
       </div>
-      <div class="mode-cards">
-      <article class="mode-card ranked">
-        <div class="mode-art" aria-hidden="true">
-          <i class="stripe" style="--x:43.69px;--y:192.24px;--w:272.42px;--r:-56.5deg;background:linear-gradient(138.67deg, rgba(0,177,255,1) 36.91%, rgba(0,177,255,0.875) 43.35%, rgba(0,177,255,0.75) 49.8%, rgba(0,177,255,0.625) 56.24%, rgba(0,177,255,0.5) 62.69%, rgba(0,177,255,0.375) 69.13%, rgba(0,177,255,0.25) 75.58%, rgba(0,177,255,0.125) 82.02%, rgba(0,177,255,0) 88.47%)"></i>
-          <i class="stripe" style="--x:350.86px;--y:126.9px;--w:650.61px;--r:123.5deg;background:linear-gradient(163.73deg, rgba(0,177,255,0.2) 37.22%, rgba(0,177,255,0.175) 44.42%, rgba(0,177,255,0.15) 51.61%, rgba(0,177,255,0.125) 58.81%, rgba(0,177,255,0.1) 66%, rgba(0,177,255,0.075) 73.2%, rgba(0,177,255,0.05) 80.4%, rgba(0,177,255,0.025) 87.59%, rgba(0,177,255,0) 94.79%)"></i>
-          <img class="mode-player ortiz" src="game-modes/ortiz.png" alt="">
-          <i class="stripe" style="--x:42.38px;--y:361.72px;--w:249.88px;--r:-56.5deg;background:linear-gradient(138.19deg, rgba(255,0,83,1) 23.55%, rgba(255,0,83,0.875) 32.1%, rgba(255,0,83,0.75) 40.65%, rgba(255,0,83,0.625) 49.19%, rgba(255,0,83,0.5) 57.74%, rgba(255,0,83,0.375) 66.29%, rgba(255,0,83,0.25) 74.84%, rgba(255,0,83,0.125) 83.39%, rgba(255,0,83,0) 91.93%)"></i>
-        </div>
-        <div class="mode-text">
-          <h3>RANKED<br>MATCH</h3>
-          <p>Play against other managers and compete to become the best!</p>
-        </div>
-      </article>
-      <article class="mode-card weekly">
-        <div class="mode-art" aria-hidden="true">
-          <i class="stripe" style="--x:396.13px;--y:192.15px;--w:493.39px;--r:123.5deg;background:linear-gradient(156.5deg, rgba(255,0,83,0.65) 23.68%, rgba(228,5,77,0.569) 31.54%, rgba(200,9,71,0.488) 39.4%, rgba(173,14,65,0.406) 47.26%, rgba(146,18,59,0.325) 55.13%, rgba(118,23,52,0.244) 62.99%, rgba(91,27,46,0.162) 70.85%, rgba(63,32,40,0.081) 78.71%, rgba(36,36,34,0) 86.57%)"></i>
-          <i class="stripe" style="--x:246.85px;--y:135.21px;--w:380.28px;--r:123.5deg;background:linear-gradient(149.45deg, rgba(255,0,83,1) 23.54%, rgba(228,5,77,0.875) 33.69%, rgba(200,9,71,0.75) 43.85%, rgba(173,14,65,0.625) 54.01%, rgba(146,18,59,0.5) 64.16%, rgba(118,23,52,0.375) 74.32%, rgba(91,27,46,0.25) 84.48%, rgba(63,32,40,0.125) 94.63%, rgba(36,36,34,0) 104.79%)"></i>
-          <i class="stripe" style="--x:215.18px;--y:336.82px;--w:249.88px;--r:123.5deg;background:linear-gradient(138.07deg, rgba(255,0,83,1) 23.54%, rgba(228,5,77,0.875) 33.69%, rgba(200,9,71,0.75) 43.85%, rgba(173,14,65,0.625) 54.01%, rgba(146,18,59,0.5) 64.16%, rgba(118,23,52,0.375) 74.32%, rgba(91,27,46,0.25) 84.48%, rgba(63,32,40,0.125) 94.63%, rgba(36,36,34,0) 104.79%)"></i>
-          <img class="mode-player wilhelm" src="game-modes/wilhelm.png" alt="">
-          <i class="stripe" style="--x:46.77px;--y:304.61px;--w:249.88px;--r:-56.5deg;background:linear-gradient(138.07deg, rgba(255,0,83,1) 23.54%, rgba(228,5,77,0.875) 33.69%, rgba(200,9,71,0.75) 43.85%, rgba(173,14,65,0.625) 54.01%, rgba(146,18,59,0.5) 64.16%, rgba(118,23,52,0.375) 74.32%, rgba(91,27,46,0.25) 84.48%, rgba(63,32,40,0.125) 94.63%, rgba(36,36,34,0) 104.79%)"></i>
-          <i class="stripe" style="--x:25.39px;--y:181.99px;--w:315.67px;--r:-56.5deg;background:linear-gradient(144.15deg, rgba(0,0,0,0) 32.65%, rgba(32,0,10,0.125) 39.05%, rgba(64,0,21,0.25) 45.46%, rgba(96,0,31,0.375) 51.87%, rgba(128,0,42,0.5) 58.28%, rgba(159,0,52,0.625) 64.69%, rgba(191,0,62,0.75) 71.09%, rgba(223,0,73,0.875) 77.5%, rgba(255,0,83,1) 83.91%)"></i>
-        </div>
-        <div class="mode-text">
-          <h3>WEEKLY<br>CHALLENGE</h3>
-          <p>Go on a winning streak and claim weekly rewards!</p>
-        </div>
-      </article>
-      <article class="mode-card offline">
-        <div class="mode-art" aria-hidden="true">
-          <i class="stripe" style="--x:189.85px;--y:97.65px;--w:357.62px;--r:123.5deg;background:linear-gradient(148.24deg, rgba(0,177,255,1) 23.58%, rgba(5,159,227,0.875) 42.77%, rgba(9,142,200,0.75) 61.96%, rgba(14,124,172,0.625) 81.15%, rgba(18,107,145,0.5) 100.34%, rgba(23,89,117,0.375) 119.52%, rgba(27,71,89,0.25) 138.71%, rgba(32,54,62,0.125) 157.9%, rgba(36,36,34,0) 177.09%)"></i>
-          <i class="stripe" style="--x:373.05px;--y:207.11px;--w:561.01px;--r:123.5deg;background:linear-gradient(152.98deg, rgba(0,177,255,1) 46.75%, rgba(5,159,227,0.875) 57.04%, rgba(9,142,200,0.75) 67.32%, rgba(14,124,172,0.625) 77.61%, rgba(18,107,145,0.5) 87.9%, rgba(23,89,117,0.375) 98.18%, rgba(27,71,89,0.25) 108.47%, rgba(32,54,62,0.125) 118.75%, rgba(36,36,34,0) 129.04%)"></i>
-          <i class="stripe" style="--x:62.88px;--y:423.23px;--w:249.88px;--r:-56.5deg;background:linear-gradient(138.07deg, rgba(0,177,255,1) 23.54%, rgba(5,159,227,0.875) 33.69%, rgba(9,142,200,0.75) 43.85%, rgba(14,124,172,0.625) 54.01%, rgba(18,107,145,0.5) 64.16%, rgba(23,89,117,0.375) 74.32%, rgba(27,71,89,0.25) 84.48%, rgba(32,54,62,0.125) 94.63%, rgba(36,36,34,0) 104.79%)"></i>
-          <i class="stripe" style="--x:226.92px;--y:255.48px;--w:249.88px;--r:123.5deg;background:linear-gradient(138.07deg, rgba(0,177,255,1) 23.54%, rgba(5,159,227,0.875) 33.69%, rgba(9,142,200,0.75) 43.85%, rgba(14,124,172,0.625) 54.01%, rgba(18,107,145,0.5) 64.16%, rgba(23,89,117,0.375) 74.32%, rgba(27,71,89,0.25) 84.48%, rgba(32,54,62,0.125) 94.63%, rgba(36,36,34,0) 104.79%)"></i>
-          <img class="mode-player bateria" src="game-modes/bateria.png" alt="">
-          <i class="stripe" style="--x:22.54px;--y:186.32px;--w:305.29px;--r:-56.5deg;background:linear-gradient(144.75deg, rgba(0,177,255,1) 31.27%, rgba(5,159,227,0.875) 36.6%, rgba(9,142,200,0.75) 41.92%, rgba(14,124,172,0.625) 47.25%, rgba(18,107,145,0.5) 52.57%, rgba(23,89,117,0.375) 57.9%, rgba(27,71,89,0.25) 63.22%, rgba(32,54,62,0.125) 68.55%, rgba(36,36,34,0) 73.87%)"></i>
-        </div>
-        <div class="mode-text">
-          <h3>OFFLINE<br>LEAGUES</h3>
-          <p>Grind through divisions and steer your squad to the peak of futsal.</p>
-        </div>
-      </article>
-      <article class="mode-card practice">
-        <div class="mode-art" aria-hidden="true">
-          <i class="stripe" style="--x:267.4px;--y:141.06px;--w:308.48px;--r:123.5deg;background:linear-gradient(143.97deg, rgba(205,0,255,0) 23.54%, rgba(184,5,227,0.106) 33.69%, rgba(163,9,200,0.212) 43.85%, rgba(142,14,172,0.319) 54.01%, rgba(121,18,145,0.425) 64.16%, rgba(99,23,117,0.531) 74.32%, rgba(78,27,89,0.637) 84.48%, rgba(57,32,62,0.744) 94.63%, rgba(36,36,34,0.85) 104.79%)"></i>
-          <i class="stripe" style="--x:420.94px;--y:129.07px;--w:746.36px;--r:123.5deg;background:linear-gradient(163.27deg, rgba(205,0,255,1) 23.54%, rgba(184,5,227,0.875) 33.69%, rgba(163,9,200,0.75) 43.85%, rgba(142,14,172,0.625) 54.01%, rgba(121,18,145,0.5) 64.16%, rgba(99,23,117,0.375) 74.32%, rgba(78,27,89,0.25) 84.48%, rgba(57,32,62,0.125) 94.63%, rgba(36,36,34,0) 104.79%)"></i>
-          <i class="stripe" style="--x:62.88px;--y:423.23px;--w:249.88px;--r:-56.5deg;background:linear-gradient(138.07deg, rgba(205,124,251,1) 23.54%, rgba(184,113,224,0.875) 33.69%, rgba(163,102,197,0.75) 43.85%, rgba(142,91,170,0.625) 54.01%, rgba(121,80,143,0.5) 64.16%, rgba(99,69,115,0.375) 74.32%, rgba(78,58,88,0.25) 84.48%, rgba(57,47,61,0.125) 94.63%, rgba(36,36,34,0) 104.79%)"></i>
-          <img class="mode-player kocic" src="game-modes/kocic.png" alt="">
-          <i class="stripe" style="--x:49.92px;--y:310.33px;--w:249.88px;--r:-56.5deg;background:linear-gradient(138.07deg, rgba(205,0,255,1) 23.54%, rgba(184,5,227,0.875) 33.69%, rgba(163,9,200,0.75) 43.85%, rgba(142,14,172,0.625) 54.01%, rgba(121,18,145,0.5) 64.16%, rgba(99,23,117,0.375) 74.32%, rgba(78,27,89,0.25) 84.48%, rgba(57,32,62,0.125) 94.63%, rgba(36,36,34,0) 104.79%)"></i>
-          <i class="stripe" style="--x:-7.71px;--y:232px;--w:469.2px;--r:-56.5deg;background:linear-gradient(155.65deg, rgba(205,0,255,1) 23.71%, rgba(184,5,227,0.875) 32.39%, rgba(163,9,200,0.75) 41.07%, rgba(142,14,172,0.625) 49.75%, rgba(121,18,145,0.5) 58.43%, rgba(99,23,117,0.375) 67.12%, rgba(78,27,89,0.25) 75.8%, rgba(57,32,62,0.125) 84.48%, rgba(36,36,34,0) 93.16%)"></i>
-        </div>
-        <div class="mode-text">
-          <h3>PRACTICE<br>MATCH</h3>
-          <p>Test tactics against random AI team.</p>
-        </div>
-      </article>
-      </div>
+      <div class="gm-fade"></div>
     </div>
   </section>
 
@@ -535,6 +535,55 @@
 
     window.addEventListener('scroll', updateNavbar);
     updateNavbar();
+
+    // Desktop: make the game-modes ball as tall as the visible heading text
+    // (cap top of the first line to the baseline of the last line).
+    const gmTitle = document.querySelector('.game-modes-title h2');
+    const gmBall = document.querySelector('.game-modes-ball');
+    const isDesktop = window.matchMedia('(min-width: 901px)');
+    function sizeBall() {
+      if (!gmTitle || !gmBall) return;
+      if (!isDesktop.matches) { gmBall.style.removeProperty('--ball-size'); return; }
+      const fs = parseFloat(getComputedStyle(gmTitle).fontSize);
+      const textHeight = gmTitle.offsetHeight - 0.55 * fs;
+      const room = gmTitle.parentElement.clientWidth - gmTitle.offsetWidth - 32;
+      gmBall.style.setProperty('--ball-size', Math.round(Math.min(textHeight, room)) + 'px');
+    }
+    if (window.ResizeObserver) new ResizeObserver(sizeBall).observe(gmTitle);
+    isDesktop.addEventListener('change', sizeBall);
+    document.fonts.ready.then(sizeBall);
+
+    // Game modes: scroll position 0 -> 3 over the pinned section. As soon as the scroll moves a little
+    // past the current mode, the next mode is triggered and its fade (CSS, 1.2s) always plays to the end.
+    const gmSection = document.querySelector('.game-modes');
+    const gmSlides = document.querySelectorAll('.gm-slide');
+    const gmBgs = document.querySelectorAll('.gm-bg');
+    const gmStage = document.querySelector('.gm-stage');
+    const GM_START = 0.015; // how far (in modes) to scroll before the change starts (~10px)
+    let gmCurrent = 0, gmLastPos = 0;
+    function updateMode() {
+      if (!gmSection) return;
+      const track = gmSection.offsetHeight - window.innerHeight;
+      if (track <= 0) return;
+      const progress = Math.min(Math.max(-gmSection.getBoundingClientRect().top / track, 0), 1);
+      const pos = progress * (gmSlides.length - 1);
+      // scrolling down: move on once we are a little past a mode; scrolling up: go back once a little before it
+      let next = pos >= gmLastPos
+        ? Math.max(gmCurrent, Math.floor(pos - GM_START) + 1)
+        : Math.min(gmCurrent, Math.ceil(pos + GM_START) - 1);
+      gmLastPos = pos;
+      next = Math.min(Math.max(next, 0), gmSlides.length - 1);
+      if (next === gmCurrent) return;
+      gmSlides[gmCurrent].classList.remove('is-active');
+      gmBgs[gmCurrent].classList.remove('is-active');
+      gmSlides[next].classList.add('is-active');
+      gmBgs[next].classList.add('is-active');
+      gmCurrent = next;
+      gmStage.dataset.mode = next;
+    }
+    window.addEventListener('scroll', updateMode, { passive: true });
+    window.addEventListener('resize', updateMode);
+    updateMode();
   </script>
 
 </body>
