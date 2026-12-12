@@ -162,109 +162,193 @@
 
   html { scroll-behavior: smooth; }
 
-  /* ---------- game modes section ---------- */
+  /* ---------- game modes (features) section ---------- */
   .game-modes {
     position: relative;
     z-index: 1;
     background: #111111;
     height: 325vh; /* scroll track: 3/4 of a screen of scrolling per mode */
   }
-  .game-modes-inner {
-    max-width: none;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 80px;
-  }
-  .game-modes-title {
-    display: flex;
-    align-items: flex-start;
-    gap: 32px;
-  }
-  .game-modes-title h2 {
-    color: #ffffff;
-    font-weight: 800;
-    font-size: 64px;
-    line-height: normal;
-    max-width: 655px;
-    /* width does not depend on the ball, so ball size can follow text height without a resize loop */
-    flex: none;
-    width: min(655px, calc(100% - 194px));
-  }
-  .game-modes-title .blue { color: #00B1FF; }
-  .game-modes-title .pink { color: #FF0053; }
-  /* desktop: ball spans from the cap top of the first line to the baseline of the last (size set by script) */
-  .game-modes-ball { width: var(--ball-size, 125px); height: var(--ball-size, 125px); margin-top: 19px; flex: none; display: block; }
 
   /* scroll-driven modes: the stage stays pinned while the section scrolls by;
-     every quarter of the scroll fades to the next mode (player, text, colour). */
+     every quarter of the scroll fades to the next mode (visual, text, colour).
+     --u = one Figma pixel (frames are 2560 x 1400), so the layout scales with the screen. */
   .gm-stage {
     position: sticky;
     top: 0;
     height: 100vh;
     height: 100svh;
     overflow: hidden;
-    padding: 130px 128px 0;
+    --u: min(100vw / 2560, 100vh / 1400);
+    --u: min(100vw / 2560, 100svh / 1400);
   }
   .gm-bg { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
   .gm-bg.is-active { opacity: 1; }
-  .gm-bg.ranked   { background: linear-gradient(225.29deg, #FF0053 23.42%, #00B1FF 87.95%); }
+  .gm-bg.ranked   { background: linear-gradient(220.38deg, #00B1FF -64.055%, #FF0053 23.422%, #00B1FF 87.952%); }
   .gm-bg.weekly   { background: #FF0053; }
   .gm-bg.offline  { background: #00B1FF; }
   .gm-bg.practice { background: #CD00FF; }
   /* black gradient that stays in place over the colour */
-  .gm-shade { position: absolute; inset: 0; background: linear-gradient(162.68deg, #111111 30.94%, rgba(17, 17, 17, 0) 81.4%); }
-  /* last mode only: players fade into the purple at the bottom, so the section ends without a hard edge */
+  .gm-shade { position: absolute; inset: 0; background: linear-gradient(131.71deg, #111111 34.725%, rgba(17, 17, 17, 0) 70.913%); }
+  /* last mode only: fades into the purple at the bottom, so the section ends without a hard edge */
   .gm-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 160px; z-index: 2; pointer-events: none; background: linear-gradient(rgba(205, 0, 255, 0), #CD00FF); opacity: 0; transition: opacity 1.2s ease; }
   .gm-stage[data-mode="3"] .gm-fade { opacity: 1; }
-  .gm-stage .game-modes-inner { position: relative; z-index: 1; height: 100%; gap: 40px; }
-  @media (min-width: 901px) {
-    .gm-stage .game-modes-title h2 { font-size: 48px; width: min(492px, calc(100% - 150px)); }
-    .gm-stage .game-modes-ball { margin-top: 14px; }
-  }
 
-  .gm-slides { display: grid; grid-template-columns: minmax(0, 1fr); flex: 1; min-height: 0; }
+  .gm-slides { position: relative; z-index: 1; height: 100%; display: grid; grid-template-columns: minmax(0, 1fr); }
   .gm-slide {
     grid-area: 1 / 1;
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
     align-items: flex-start;
-    gap: 24px;
-    min-height: 0;
+    width: calc(2128 * var(--u));
+    margin: 0 auto;
+    padding-top: max(calc(313.32 * var(--u)), 120px);
     opacity: 0;
     transition: opacity 1.2s ease;
     pointer-events: none;
   }
   .gm-slide.is-active { opacity: 1; }
-  /* player box = the Figma mask group (--w x --h), image placed inside it, faded out towards the bottom */
-  .gm-player {
-    position: relative;
-    flex: none;
-    /* may run past the bottom of the screen: the bottom is faded out anyway */
-    height: min(calc(var(--h) * 1.6px), calc(var(--h) / 606 * 125%));
-    aspect-ratio: var(--w) / var(--h);
-    -webkit-mask-image: linear-gradient(#000 var(--fade), transparent 100%);
-    mask-image: linear-gradient(#000 var(--fade), transparent 100%);
-  }
-  .gm-player img { position: absolute; left: var(--l); top: var(--t); width: var(--iw); height: var(--ih); object-fit: cover; }
-  .gm-player.ortiz   { --w: 402.556; --h: 536;     --l: 1.059%;  --t: 2.075%; --iw: 98.94%;  --ih: 97.88%; --fade: 40.66%; }
-  .gm-player.wilhelm { --w: 382;     --h: 605.671; --l: 0%;      --t: 4.979%; --iw: 100%;    --ih: 94.88%; --fade: 35.27%; }
-  .gm-player.bateria { --w: 617.925; --h: 584;     --l: 21.30%;  --t: 4.979%; --iw: 78.45%;  --ih: 94.99%; --fade: 40.04%; }
-  .gm-player.kocic   { --w: 515.678; --h: 542.978; --l: -2.941%; --t: 0%;     --iw: 103.10%; --ih: 94.26%; --fade: 65.08%; }
 
-  /* pull the player in towards the text (text stays on top) */
-  .gm-player { margin-right: -48px; }
-  .gm-text { position: relative; z-index: 1; flex: none; width: 306px; padding-top: 16px; display: flex; flex-direction: column; gap: 24px; color: #ffffff; }
-  .gm-text h3 { font-family: 'Russo One', sans-serif; font-weight: 400; font-size: 32px; line-height: normal; }
-  .gm-text p { font-weight: 300; font-size: 20px; line-height: normal; }
+  /* text column */
+  .ft-text {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    width: calc(939 * var(--u));
+    padding-top: calc(110 * var(--u));
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(8 * var(--u));
+    color: #ffffff;
+  }
+  .ft-label {
+    padding: calc(24 * var(--u)) calc(16 * var(--u));
+    font-weight: 800;
+    font-size: calc(48 * var(--u));
+    line-height: normal;
+    white-space: nowrap;
+    text-box: trim-both cap alphabetic;
+  }
+  @supports not (text-box: trim-both cap alphabetic) {
+    .ft-label { padding-block: calc(11 * var(--u)); }
+  }
+  .ft-ranked   .ft-label { background: linear-gradient(213.8deg, #00B1FF -57.379%, #FF0053 29.942%, #00B1FF 94.357%); }
+  .ft-weekly   .ft-label { background: #FF0053; }
+  .ft-offline  .ft-label { background: #00B1FF; }
+  .ft-practice .ft-label { background: #CD00FF; }
+  .ft-text h2 { font-weight: 800; font-size: calc(96 * var(--u)); line-height: normal; width: calc(var(--tw) * var(--u)); max-width: none; }
+  .ft-text p { font-weight: 300; font-size: calc(36 * var(--u)); line-height: normal; width: calc(869 * var(--u)); }
+
+  /* visual column: everything inside is placed exactly as in the Figma frame (1142.683 x 907.513) */
+  .ft-visual { position: relative; flex: none; width: calc(1142.683 * var(--u)); height: calc(907.513 * var(--u)); }
+  .ft-pos { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); }
+  .ft-size { width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }
+  .ft-layer { position: absolute; }
+  .ft-layer img, .ft-img { display: block; width: 100%; height: 100%; max-width: none; }
+
+  /* players: image inside a gradient mask so they fade out towards the bottom */
+  .ft-player {
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: calc(var(--mx) * var(--u)) calc(var(--my) * var(--u));
+    mask-position: calc(var(--mx) * var(--u)) calc(var(--my) * var(--u));
+    -webkit-mask-size: calc(var(--mw) * var(--u)) calc(var(--mh) * var(--u));
+    mask-size: calc(var(--mw) * var(--u)) calc(var(--mh) * var(--u));
+  }
+  .ft-player img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+  /* masks = the Figma gradient masks (opaque, then fading out to the bottom), written as CSS gradients
+     so they also work when the page is opened straight from disk (file:// blocks url() masks) */
+  .ft-player.ortiz   { -webkit-mask-image: linear-gradient(#000 40.664%, transparent 100%); mask-image: linear-gradient(#000 40.664%, transparent 100%); }
+  .ft-player.bateria { -webkit-mask-image: linear-gradient(#000 40.042%, transparent 100%); mask-image: linear-gradient(#000 40.042%, transparent 100%); }
+  .ft-player.kocic   { -webkit-mask-image: linear-gradient(#000 65.084%, transparent 100%); mask-image: linear-gradient(#000 65.084%, transparent 100%); }
+  /* the Wilhelm mask is flipped vertically in Figma (opaque at the top, fades out from 35.27% down) */
+  .ft-player.wilhelm {
+    -webkit-mask-image: linear-gradient(#000 35.271%, transparent 100%);
+    mask-image: linear-gradient(#000 35.271%, transparent 100%);
+  }
+
+  /* landscape phone mockup: portrait device rotated by --r */
+  .ft-phone { display: flex; align-items: center; justify-content: center; }
+  .ft-phone-body { position: relative; flex: none; overflow: clip; width: calc(var(--bw) * var(--u)); height: calc(var(--bh) * var(--u)); transform: rotate(var(--r)); }
+  .ft-phone-screen { position: absolute; display: flex; align-items: center; justify-content: center; container-type: size; }
+  .ft-phone-screen img { flex: none; display: block; max-width: none; width: 100cqh; height: 100cqw; transform: rotate(90deg); object-fit: cover; border-radius: calc(var(--rad) * var(--u)); }
+
+  /* "current rank" card */
+  .ft-rank {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(22.482 * var(--u));
+    padding: calc(11.241 * var(--u)) calc(22.482 * var(--u));
+    border: calc(1.405 * var(--u)) solid #00B1FF;
+    border-radius: calc(11.241 * var(--u));
+    background:
+      linear-gradient(rgba(0, 0, 0, 0.76), rgba(0, 0, 0, 0.76)),
+      linear-gradient(244.81deg, #00B1FF -64.055%, #FF0053 23.422%, #00B1FF 87.952%);
+    filter: drop-shadow(0 0 calc(25.573 * var(--u)) rgba(255, 0, 83, 0.49));
+    font-weight: 700;
+    font-size: calc(22.482 * var(--u));
+    line-height: normal;
+    white-space: nowrap;
+  }
+  .ft-rank-title { color: #BAB4A8; }
+  .ft-badge { position: relative; flex: none; overflow: clip; width: calc(122.011 * var(--u)); height: calc(140.513 * var(--u)); }
+  .ft-rank-label { display: flex; flex-direction: column; align-items: center; gap: calc(5.621 * var(--u)); color: #FFF7E6; }
+
+  /* league cards */
+  .ft-league {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(22.441 * var(--u));
+    padding: calc(44.883 * var(--u));
+    border: calc(2.805 * var(--u)) solid var(--c);
+    border-radius: calc(22.441 * var(--u));
+    background:
+      linear-gradient(rgba(0, 0, 0, 0.76), rgba(0, 0, 0, 0.76)),
+      linear-gradient(var(--a), #00B1FF -64.055%, #FF0053 23.422%, #00B1FF 87.952%);
+    filter: drop-shadow(0 0 calc(12.623 * var(--u)) var(--glow));
+    line-height: normal;
+    white-space: nowrap;
+  }
+  .ft-league.blue { --c: #00B1FF; --glow: rgba(0, 177, 255, 0.9); --a: 238.26deg; }
+  .ft-league.pink { --c: #FF0053; --glow: #FF0053; --a: 239.7deg; }
+  .ft-league-num { font-family: 'Russo One', sans-serif; font-weight: 400; font-size: calc(179.531 * var(--u)); color: #ffffff; text-box: trim-both cap alphabetic; }
+  @supports not (text-box: trim-both cap alphabetic) {
+    .ft-league-num { line-height: 0.85; }
+  }
+  .ft-league-name { font-weight: 700; font-size: calc(44.883 * var(--u)); color: #BAB4A8; }
+
+  /* arrows */
+  .ft-arrow { display: flex; align-items: center; justify-content: center; }
+  .ft-arrow img { flex: none; display: block; max-width: none; }
+  .ft-arrow.ranked img { width: calc(149.626 * var(--u)); height: calc(242.874 * var(--u)); transform: scaleX(-1); }
+  .ft-arrow.league img { width: calc(262.906 * var(--u)); height: calc(192.476 * var(--u)); transform: rotate(-11deg) scaleX(-1); }
+
+  /* practice match: pitch screenshot */
+  .ft-shot { overflow: hidden; border-radius: calc(32.337 * var(--u)); }
+  .ft-shot img { position: absolute; left: -62.17%; top: -30.5%; width: 168.6%; height: 174.47%; max-width: none; }
 
   @media (max-width: 900px) {
-    .gm-stage { padding: 96px 24px 0; }
-    .gm-slide { flex-direction: column; justify-content: flex-start; align-items: center; gap: 16px; }
-    .gm-text { order: -1; width: 100%; padding-top: 0; gap: 10px; }
-    .gm-text h3 { font-size: 24px; }
-    .gm-text p { font-size: 17px; }
-    .gm-player { height: auto; width: calc(var(--w) / 470 * min(100%, 520px)); margin-right: 0; }
+    .gm-slide {
+      width: 100%;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: stretch;
+      gap: 16px;
+      padding: 96px 24px 0;
+    }
+    .ft-text { width: 100%; padding-top: 0; gap: 8px; }
+    .ft-label { font-size: 18px; padding: 9px 8px; }
+    @supports not (text-box: trim-both cap alphabetic) {
+      .ft-label { padding-block: 4px; }
+    }
+    .ft-text h2 { width: auto; font-size: clamp(28px, 8vw, 40px); }
+    .ft-text p { width: auto; font-size: 16px; max-width: 440px; }
+    /* the visual keeps its Figma proportions, scaled to the screen width */
+    .ft-visual { --u: min((100vw - 16px) / 1142.683, 0.5px); align-self: center; margin-top: auto; margin-bottom: calc(100 * var(--u)); }
   }
   /* ---------- footer CTA ---------- */
   .footer-cta {
@@ -356,11 +440,6 @@
     .hero-buttons { justify-content: flex-start; }
     .manager-illustration { width: min(440px, 80vw); max-width: none; margin: 24px 0 0; position: static; transform: none; align-self: center; z-index: 1; }
 
-    .game-modes-inner { gap: 48px; }
-    .game-modes-title { gap: 20px; align-items: center; }
-    .game-modes-title h2 { font-size: 40px; flex: 0 1 auto; width: auto; }
-    .game-modes-ball { width: 110px; height: 110px; margin-top: 0; }
-
     .footer-cta { flex-direction: column-reverse; padding: 50px 24px; text-align: left; gap: 8px; }
     .footer-cta .copy { align-items: flex-start; gap: 32px; }
     .footer-cta h2 { font-size: 32px; }
@@ -384,12 +463,6 @@
     .google-play img { width: 142px; height: 45px; }
     .app-store img { height: 45px; }
     .manager-illustration { width: 430px; right: auto; top: auto; max-width: none; transform: translate(30px, -170px); }
-
-    .game-modes-inner { gap: 32px; }
-    .game-modes-title { gap: 12px; align-items: flex-start; }
-    .game-modes-title h2 { font-size: clamp(26px, 8vw, 32px); }
-    .game-modes-title .pink { display: block; white-space: nowrap; }
-    .game-modes-ball { width: 72px; height: 72px; margin-top: calc(0.29 * clamp(26px, 8vw, 32px)); }
 
     .footer-cta { gap: 8px; padding: 24px 32px 64px; }
     .footer-cta .copy { gap: 24px; width: 100%; }
@@ -427,7 +500,7 @@
     <!-- HERO -->
     <section class="hero-content">
       <div class="hero-text">
-        <h1><span class="gradient-text">Futsal</span> Like<br>Never Before</h1>
+        <h1>Futsal Like<br><span class="gradient-text">Never Before</span></h1>
         <p class="sub">Compete in ranked matches and build a club that wins.</p>
         <div class="hero-buttons">
           <a href="https://commons.wikimedia.org/wiki/File:Download_on_the_App_Store_Badge.svg" class="app-store" target="_blank" rel="noopener noreferrer">
@@ -443,7 +516,7 @@
 
   </div>
 
-  <!-- GAME MODES -->
+  <!-- GAME MODES (features) -->
   <section class="game-modes">
     <div class="gm-stage" data-mode="0">
       <div class="gm-bg ranked is-active"></div>
@@ -451,41 +524,102 @@
       <div class="gm-bg offline"></div>
       <div class="gm-bg practice"></div>
       <div class="gm-shade"></div>
-      <div class="game-modes-inner">
-        <div class="game-modes-title">
-          <h2>Experience futsal in <span class="blue">4</span> different <span class="pink">game modes</span></h2>
-          <img class="game-modes-ball" src="game-modes/ball.svg" alt="">
-        </div>
-        <div class="gm-slides">
-          <article class="gm-slide is-active">
-            <div class="gm-player ortiz"><img src="game-modes/ortiz.png" alt=""></div>
-            <div class="gm-text">
-              <h3>RANKED<br>MATCH</h3>
-              <p>Play against other managers and compete to become the best!</p>
+      <div class="gm-slides">
+
+        <!-- 1: Ranked matches -->
+        <article class="gm-slide ft-ranked is-active">
+          <div class="ft-text">
+            <span class="ft-label">RANKED MATCHES</span>
+            <h2 style="--tw: 939">Climb from Beginner to World Class.</h2>
+            <p>Play against real managers, earn rank points and prove you're the best.</p>
+          </div>
+          <div class="ft-visual">
+            <div class="ft-pos ft-size ft-phone" style="--x: 398.02; --y: 132; --w: 726.738; --h: 360.803">
+              <div class="ft-phone-body" style="--bw: 357.483; --bh: 725.106; --r: -90.26deg">
+                <div class="ft-layer" style="inset: 19.23% 0 58.86% 0"><img src="features/ranked-phone-buttons.svg" alt=""></div>
+                <div class="ft-layer" style="inset: 0 0.71%"><img src="features/ranked-phone-surround.svg" alt=""></div>
+                <div class="ft-layer" style="inset: 0.12% 0.95%"><img src="features/ranked-phone-highlight.svg" alt=""></div>
+                <div class="ft-layer" style="inset: 0.58% 1.89%"><img src="features/ranked-phone-background.svg" alt=""></div>
+                <div class="ft-layer" style="inset: 0 0.71%"><img src="features/ranked-phone-antenna.svg" alt=""></div>
+                <div class="ft-phone-screen" style="inset: 1.54% 6.54% 3.06% 6.56%; --rad: 40.57"><img src="features/ranked-screen.png" alt="Ranked match screen in the app"></div>
+                <div class="ft-layer" style="inset: 2.68% 39.24% 95.69% 57.45%"><img src="features/ranked-phone-camera.svg" alt=""></div>
+                <div class="ft-layer" style="inset: 3.15% 44.92% 96.15% 44.92%"><img src="features/ranked-phone-speaker.svg" alt=""></div>
+              </div>
             </div>
-          </article>
-          <article class="gm-slide">
-            <div class="gm-player wilhelm"><img src="game-modes/wilhelm.png" alt=""></div>
-            <div class="gm-text">
-              <h3>WEEKLY<br>CHALLENGE</h3>
-              <p>Go on a winning streak and claim weekly rewards!</p>
+            <div class="ft-pos ft-size ft-arrow ranked" style="--x: 981.02; --y: 512; --w: 149.626; --h: 242.874"><img src="features/ranked-arrow.svg" alt=""></div>
+            <div class="ft-pos ft-size ft-player ortiz" style="--x: -22.781; --y: -12.171; --w: 674.358; --h: 888.274; --mx: -7.219; --my: -18.829; --mw: 681.576; --mh: 907.513"><img src="features/ortiz.png" alt=""></div>
+            <div class="ft-pos ft-rank" style="--x: 735.02; --y: 614">
+              <span class="ft-rank-title">CURRENT RANK</span>
+              <div class="ft-badge">
+                <div class="ft-layer" style="inset: 8.72% 8.64% 8.63% 8.64%"><img src="features/rank-badge-inner.svg" alt=""></div>
+                <div class="ft-layer" style="inset: 0.09% 0 0 50%"><img src="features/rank-badge-right.svg" alt=""></div>
+                <div class="ft-layer" style="inset: 0.09% 50% 0 0"><img src="features/rank-badge-left.svg" alt=""></div>
+                <div class="ft-layer" style="inset: 17.85% 15.8% 22.8% 15.85%"><img src="features/rank-badge-ball.svg" alt=""></div>
+              </div>
+              <div class="ft-rank-label"><span>WORLD CLASS</span><span>9080</span></div>
             </div>
-          </article>
-          <article class="gm-slide">
-            <div class="gm-player bateria"><img src="game-modes/bateria.png" alt=""></div>
-            <div class="gm-text">
-              <h3>OFFLINE<br>LEAGUES</h3>
-              <p>Grind through divisions and steer your squad to the peak of futsal.</p>
+          </div>
+        </article>
+
+        <!-- 2: Weekly challenge -->
+        <article class="gm-slide ft-weekly">
+          <div class="ft-text">
+            <span class="ft-label">WEEKLY CHALLENGE</span>
+            <h2 style="--tw: 1108">Complete the challenge. Collect the rewards.</h2>
+            <p>Every week brings a new test of your managing skills and a prize waiting at the end.</p>
+          </div>
+          <div class="ft-visual">
+            <div class="ft-pos ft-size ft-player wilhelm" style="--x: 445.683; --y: 23.703; --w: 697; --h: 1048.531; --mx: 0; --my: -55.026; --mw: 697; --mh: 1105.112"><img src="features/wilhelm.png" alt=""></div>
+            <div class="ft-pos ft-size ft-phone" style="--x: 65.683; --y: 521.677; --w: 651.106; --h: 321">
+              <div class="ft-phone-body" style="--bw: 321; --bh: 651.106; --r: -90deg">
+                <div class="ft-layer" style="inset: 19.23% 0 58.86% 0"><img src="features/weekly-phone-buttons.svg" alt=""></div>
+                <div class="ft-layer" style="inset: 0 0.71%"><img src="features/weekly-phone-surround.svg" alt=""></div>
+                <div class="ft-layer" style="inset: 0.12% 0.95%"><img src="features/weekly-phone-highlight.svg" alt=""></div>
+                <div class="ft-layer" style="inset: 0.58% 1.89%"><img src="features/weekly-phone-background.svg" alt=""></div>
+                <div class="ft-layer" style="inset: 0 0.71%"><img src="features/weekly-phone-antenna.svg" alt=""></div>
+                <div class="ft-phone-screen" style="inset: 1.54% 7.17% 3.09% 7.17%; --rad: 32"><img src="features/weekly-screen.png" alt="Weekly challenge screen in the app"></div>
+                <div class="ft-layer" style="inset: 2.68% 39.24% 95.69% 57.45%"><img src="features/weekly-phone-camera.svg" alt=""></div>
+                <div class="ft-layer" style="inset: 3.15% 44.92% 96.15% 44.92%"><img src="features/weekly-phone-speaker.svg" alt=""></div>
+              </div>
             </div>
-          </article>
-          <article class="gm-slide">
-            <div class="gm-player kocic"><img src="game-modes/kocic.png" alt=""></div>
-            <div class="gm-text">
-              <h3>PRACTICE<br>MATCH</h3>
-              <p>Test tactics against random AI team.</p>
+            <img class="ft-pos ft-size" style="--x: 525.683; --y: 633.181; --w: 312; --h: 312" src="features/money.svg" alt="">
+          </div>
+        </article>
+
+        <!-- 3: Offline leagues -->
+        <article class="gm-slide ft-offline">
+          <div class="ft-text">
+            <span class="ft-label">OFFLINE LEAGUES</span>
+            <h2 style="--tw: 1001">From the lowest division to champions.</h2>
+            <p>Grind through divisions and steer your squad to the peak of futsal.</p>
+          </div>
+          <div class="ft-visual">
+            <div class="ft-pos ft-size ft-player bateria" style="--x: 486.43; --y: 21.236; --w: 870.854; --h: 996.519; --mx: -40.747; --my: -52.558; --mw: 914; --mh: 1049"><img src="features/bateria.png" alt=""></div>
+            <div class="ft-pos ft-league blue" style="--x: 205.683; --y: 508.677">
+              <span class="ft-league-num">10</span>
+              <span class="ft-league-name">LEAGUE</span>
             </div>
-          </article>
-        </div>
+            <div class="ft-pos ft-league pink" style="--x: 666.683; --y: 686.677">
+              <span class="ft-league-num">1</span>
+              <span class="ft-league-name">LEAGUE</span>
+            </div>
+            <div class="ft-pos ft-size ft-arrow league" style="--x: 371.715; --y: 762.677; --w: 294.796; --h: 239.094"><img src="features/league-arrow.svg" alt=""></div>
+          </div>
+        </article>
+
+        <!-- 4: Practice match -->
+        <article class="gm-slide ft-practice">
+          <div class="ft-text">
+            <span class="ft-label">PRACTICE MATCH</span>
+            <h2 style="--tw: 1001">Test your tactics before they count.</h2>
+            <p>Face a random AI team, try new formations and fine-tune your lineup. No pressure, no lost points.</p>
+          </div>
+          <div class="ft-visual">
+            <div class="ft-pos ft-size ft-shot" style="--x: 126.527; --y: 88.677; --w: 1016.305; --h: 453"><img src="features/practice-screen.png" alt="Practice match screen in the app"></div>
+            <div class="ft-pos ft-size ft-player kocic" style="--x: -248.316; --y: 195.677; --w: 736.172; --h: 708.672; --mx: 20.999; --my: 0; --mw: 714; --mh: 751.8"><img src="features/kocic.png" alt=""></div>
+          </div>
+        </article>
+
       </div>
       <div class="gm-fade"></div>
     </div>
@@ -535,23 +669,6 @@
 
     window.addEventListener('scroll', updateNavbar);
     updateNavbar();
-
-    // Desktop: make the game-modes ball as tall as the visible heading text
-    // (cap top of the first line to the baseline of the last line).
-    const gmTitle = document.querySelector('.game-modes-title h2');
-    const gmBall = document.querySelector('.game-modes-ball');
-    const isDesktop = window.matchMedia('(min-width: 901px)');
-    function sizeBall() {
-      if (!gmTitle || !gmBall) return;
-      if (!isDesktop.matches) { gmBall.style.removeProperty('--ball-size'); return; }
-      const fs = parseFloat(getComputedStyle(gmTitle).fontSize);
-      const textHeight = gmTitle.offsetHeight - 0.55 * fs;
-      const room = gmTitle.parentElement.clientWidth - gmTitle.offsetWidth - 32;
-      gmBall.style.setProperty('--ball-size', Math.round(Math.min(textHeight, room)) + 'px');
-    }
-    if (window.ResizeObserver) new ResizeObserver(sizeBall).observe(gmTitle);
-    isDesktop.addEventListener('change', sizeBall);
-    document.fonts.ready.then(sizeBall);
 
     // Game modes: scroll position 0 -> 3 over the pinned section. As soon as the scroll moves a little
     // past the current mode, the next mode is triggered and its fade (CSS, 1.2s) always plays to the end.
