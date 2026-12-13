@@ -142,6 +142,20 @@
   .google-play img { height: 62px; width: auto; display: block; object-fit: contain; }
   .app-store { display: block; }
   .app-store img { height: 62px; width: auto; display: block; }
+  /* store badges: 1px gradient stroke drawn over the badge's own grey outline (same corner radius as the badge) */
+  .app-store, .google-play { position: relative; display: block; line-height: 0; }
+  .app-store::after, .google-play::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 3.7% / 12.5%;
+    padding: 1px;
+    background: var(--new-gradient, linear-gradient(237deg, #36C1FF -64.05%, #FF538B 23.42%, #36C1FF 87.95%));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
   .gradient-text {
     background: var(--new-gradient, linear-gradient(237deg, #36C1FF -64.05%, #FF538B 23.42%, #36C1FF 87.95%));
     background-clip: text;
@@ -539,7 +553,12 @@
     z-index: 1;
   }
   .footer-cta h2 {
+    /* same gradient as "Never Before" in the hero */
     color: #fff7e6;
+    background: var(--new-gradient, linear-gradient(237deg, #36C1FF -64.05%, #FF538B 23.42%, #36C1FF 87.95%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
     font-weight: 800;
     font-size: 64px;
     line-height: 1.15;
@@ -617,7 +636,7 @@
     .hero-text > .hero-buttons { margin-top: 32px; }
     .hero-buttons { flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 12px; width: auto; }
     .play-now { height: 45px; font-size: 16px; padding: 0 20px; border-radius: 12px; }
-    .google-play img { width: 142px; height: 45px; }
+    .google-play img { width: auto; height: 45px; } /* natural width, so the gradient stroke sits exactly on the badge edge */
     .app-store img { height: 45px; }
     .manager-illustration { width: 430px; right: auto; top: auto; max-width: none; transform: translate(30px, -170px); }
 
