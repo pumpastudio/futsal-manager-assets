@@ -176,8 +176,11 @@
   .gm-stage {
     position: sticky;
     top: 0;
+    /* lvh = the screen height with the browser bar hidden, so the colour always reaches the bottom of the
+       screen on phones (svh left a black strip once the address bar scrolled away); the layout itself
+       (--u) still follows the smaller svh height so nothing important ends up under the bar */
     height: 100vh;
-    height: 100svh;
+    height: 100lvh;
     overflow: hidden;
     --u: min(100vw / 2560, 100vh / 1400);
     --u: min(100vw / 2560, 100svh / 1400);
@@ -350,11 +353,18 @@
       --u: min(100vw / 1142.683, (100vh - 330px) / 907.513);
       --u: min(100vw / 1142.683, (100svh - 330px) / 907.513);
       align-self: center;
-      margin-top: auto;
-      margin-bottom: calc(100 * var(--u));
+      margin-top: 32px; /* right under the text */
     }
-    /* offline leagues: picture a bit higher and further left */
-    .ft-offline .ft-visual { transform: translate(calc(-120 * var(--u)), calc(-110 * var(--u))); }
+    /* offline leagues: picture a bit further left */
+    .ft-offline .ft-visual { transform: translateX(calc(-120 * var(--u))); }
+    /* practice match: its screenshot starts lower in the frame, so pull it up to the same distance from the text */
+    .ft-practice .ft-visual { transform: translateY(calc(-70 * var(--u))); }
+    /* weekly challenge: phone and coins a bit lower, the player stays where he is */
+    .ft-weekly .ft-phone, .ft-weekly .ft-money { translate: 0 calc(150 * var(--u)); }
+    /* practice match: smaller pitch screenshot and the player moved in, so both stay on screen;
+       the player sits a bit lower */
+    .ft-practice .ft-shot { transform-origin: 100% 0; scale: 0.8; translate: calc(-50 * var(--u)) 0; }
+    .ft-practice .ft-player.kocic { translate: calc(250 * var(--u)) calc(110 * var(--u)); }
   }
   /* ---------- squad section ("Your team. Your rules.") ---------- */
   .squad {
@@ -383,7 +393,7 @@
       linear-gradient(90deg, #111111 calc(34.725% - 58.168vh), rgba(17, 17, 17, 0) calc(70.913% - 25.92vh)),
       #CD00FF;
     background:
-      linear-gradient(90deg, #111111 calc(34.725% - 58.168svh), rgba(17, 17, 17, 0) calc(70.913% - 25.92svh)),
+      linear-gradient(90deg, #111111 calc(34.725% - 58.168lvh), rgba(17, 17, 17, 0) calc(70.913% - 25.92lvh)),
       #CD00FF;
     -webkit-mask-image: linear-gradient(#000, transparent);
     mask-image: linear-gradient(#000, transparent);
@@ -724,7 +734,7 @@
                 <div class="ft-layer" style="inset: 3.15% 44.92% 96.15% 44.92%"><img src="features/weekly-phone-speaker.svg" alt=""></div>
               </div>
             </div>
-            <img class="ft-pos ft-size" style="--x: 525.683; --y: 633.181; --w: 312; --h: 312" src="features/money.svg" alt="">
+            <img class="ft-pos ft-size ft-money" style="--x: 525.683; --y: 633.181; --w: 312; --h: 312" src="features/money.svg" alt="">
           </div>
         </article>
 
