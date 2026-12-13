@@ -190,9 +190,6 @@
   .gm-bg.practice { background: #CD00FF; }
   /* black gradient that stays in place over the colour */
   .gm-shade { position: absolute; inset: 0; background: linear-gradient(131.71deg, #111111 34.725%, rgba(17, 17, 17, 0) 70.913%); }
-  /* last mode only: fades into the purple at the bottom, so the section ends without a hard edge */
-  .gm-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 160px; z-index: 2; pointer-events: none; background: linear-gradient(rgba(205, 0, 255, 0), #CD00FF); opacity: 0; transition: opacity 1.2s ease; }
-  .gm-stage[data-mode="3"] .gm-fade { opacity: 1; }
 
   .gm-slides { position: relative; z-index: 1; height: 100%; display: grid; grid-template-columns: minmax(0, 1fr); }
   .gm-slide {
@@ -350,23 +347,166 @@
     /* the visual keeps its Figma proportions, scaled to the screen width */
     .ft-visual { --u: min((100vw - 16px) / 1142.683, 0.5px); align-self: center; margin-top: auto; margin-bottom: calc(100 * var(--u)); }
   }
+  /* ---------- squad section ("Your team. Your rules.") ---------- */
+  .squad {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    --u: min(100vw / 2560, 100vh / 1400);
+    --u: min(100vw / 2560, 100svh / 1400);
+    background:
+      linear-gradient(0deg, #111111 22.857%, rgba(17, 17, 17, 0) 100%),
+      linear-gradient(148.13deg, #111111 7.7335%, rgba(17, 17, 17, 0) 67.111%),
+      #CD00FF;
+  }
+  /* top band: starts exactly like the last game mode's bottom edge (purple + the .gm-shade black from the left)
+     and fades into this section's own gradient, so the two meet without a seam. The horizontal stops are where
+     .gm-shade (131.71deg, 34.725% -> 70.913%) crosses the bottom edge of a full-screen stage. */
+  .squad::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 40%;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, #111111 calc(34.725% - 58.168vh), rgba(17, 17, 17, 0) calc(70.913% - 25.92vh)),
+      #CD00FF;
+    background:
+      linear-gradient(90deg, #111111 calc(34.725% - 58.168svh), rgba(17, 17, 17, 0) calc(70.913% - 25.92svh)),
+      #CD00FF;
+    -webkit-mask-image: linear-gradient(#000, transparent);
+    mask-image: linear-gradient(#000, transparent);
+  }
+  .sq-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: calc(2128 * var(--u));
+    margin: 0 auto;
+    padding: max(calc(313.32 * var(--u)), 120px) 0 0;
+  }
+  .sq-text { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: calc(8 * var(--u)); color: #ffffff; }
+  .sq-text h2 { display: flex; flex-direction: column; align-items: flex-start; gap: calc(8 * var(--u)); font-weight: 800; font-size: calc(96 * var(--u)); line-height: normal; white-space: nowrap; }
+  .sq-chip { background: #00B1FF; padding: 0 calc(16 * var(--u)); }
+  .sq-text p { font-weight: 300; font-size: calc(36 * var(--u)); line-height: normal; width: calc(588 * var(--u)); }
+
+  /* visual: placed exactly as in the Figma frame (1269 x 907) */
+  .sq-visual { position: relative; flex: none; width: calc(1269 * var(--u)); height: calc(907 * var(--u)); margin-bottom: calc(-130 * var(--u)); /* bottom of the frame is empty below "Make subs" */ }
+  .sq-tag { padding: 0 calc(16 * var(--u)); font-weight: 800; font-size: calc(64 * var(--u)); line-height: normal; color: #ffffff; white-space: nowrap; }
+  .sq-tag.purple { background: #CD00FF; }
+  .sq-tag.pink { background: #FF0053; }
+  .sq-arrow { display: flex; align-items: center; justify-content: center; }
+  .sq-arrow-line { position: relative; flex: none; width: calc(184.231 * var(--u)); height: 0; transform: var(--t); }
+  .sq-arrow-line img { position: absolute; left: 0; top: calc(-36.82 * var(--u)); width: calc(189.231 * var(--u)); height: calc(73.64 * var(--u)); max-width: none; display: block; }
+
+  @media (max-width: 900px) {
+    .squad { min-height: 0; }
+    .sq-content { width: 100%; flex-direction: column; align-items: stretch; gap: 32px; padding: 96px 24px 24px; }
+    .sq-text { gap: 8px; }
+    .sq-text h2 { gap: 8px; font-size: clamp(28px, 8vw, 40px); }
+    .sq-chip { padding: 0 8px; }
+    .sq-text p { width: auto; font-size: 16px; max-width: 440px; }
+    .sq-visual { --u: min((100vw - 16px) / 1269, 0.5px); align-self: center; }
+  }
+
+  /* ---------- transfers section ("Find hidden gems. Sign the stars.") ---------- */
+  .transfers {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    --u: min(100vw / 2560, 100vh / 1400);
+    --u: min(100vw / 2560, 100svh / 1400);
+    background:
+      linear-gradient(188.785deg, rgba(17, 17, 17, 0) 60.275%, #111111 85.364%),
+      linear-gradient(190.865deg, #111111 33.117%, rgba(17, 17, 17, 0) 67.818%),
+      url("transfers/transfers-bg.png") center / cover no-repeat,
+      #111111;
+  }
+  .tr-content {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: calc(2128 * var(--u));
+    margin: 0 auto;
+    padding: calc(160 * var(--u)) 0 calc(100 * var(--u)); /* the left player's head sticks out 136 above */
+  }
+  /* soft end into the CTA below: fades the background and the players (which the frame cuts off) to black */
+  .transfers::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 30%;
+    pointer-events: none;
+    background: linear-gradient(rgba(17, 17, 17, 0), #111111);
+  }
+  .tr-text { position: relative; z-index: 1; flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: calc(8 * var(--u)); color: #ffffff; }
+  .tr-text h2 { font-weight: 800; font-size: calc(96 * var(--u)); line-height: normal; width: calc(832 * var(--u)); }
+  .tr-text h2 em { font-style: normal; color: #FF0053; }
+  .tr-text p { font-weight: 300; font-size: calc(36 * var(--u)); line-height: normal; width: calc(827 * var(--u)); }
+
+  /* visual: placed exactly as in the Figma frame (1269 x 907); players overflow it like in the design */
+  .tr-visual { position: relative; flex: none; width: calc(1269 * var(--u)); height: calc(907 * var(--u)); }
+  /* players: the Figma gradient masks (opaque, then fading out downwards at a slight angle), written as CSS gradients
+     so they also work when the page is opened straight from disk (file:// blocks url() masks) */
+  .tr-player {
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: calc(var(--mx) * var(--u)) calc(var(--my) * var(--u));
+    mask-position: calc(var(--mx) * var(--u)) calc(var(--my) * var(--u));
+    -webkit-mask-size: calc(var(--mw) * var(--u)) calc(var(--mh) * var(--u));
+    mask-size: calc(var(--mw) * var(--u)) calc(var(--mh) * var(--u));
+    -webkit-mask-clip: no-clip;
+    mask-clip: no-clip;
+  }
+  .tr-player img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; filter: drop-shadow(0 0 calc(var(--glow) * var(--u)) var(--glow-c)); }
+  .tr-player.left {
+    --glow: 45.322; --glow-c: rgba(255, 255, 255, 0.3);
+    -webkit-mask-image: linear-gradient(186.96deg, #000 65.32%, transparent 74.64%);
+    mask-image: linear-gradient(186.96deg, #000 65.32%, transparent 74.64%);
+  }
+  .tr-player.right {
+    --glow: 55.865; --glow-c: rgba(255, 255, 255, 0.28);
+    -webkit-mask-image: linear-gradient(185.9deg, #000 64.3%, transparent 69.97%);
+    mask-image: linear-gradient(185.9deg, #000 64.3%, transparent 69.97%);
+  }
+
+  @media (max-width: 900px) {
+    .transfers { min-height: 0; }
+    .tr-content { width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 40px 24px 0; }
+    .tr-text { order: -1; gap: 8px; }
+    .tr-text h2 { width: auto; font-size: clamp(28px, 8vw, 40px); }
+    .tr-text p { width: auto; font-size: 16px; max-width: 440px; }
+    /* room above for the head that sticks out of the frame, and below for the fading bodies */
+    .tr-visual { --u: min((100vw - 16px) / 1269, 0.5px); align-self: center; margin: calc(150 * var(--u)) 0 calc(120 * var(--u)); }
+  }
+
   /* ---------- footer CTA ---------- */
   .footer-cta {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 24px;
-    padding: 114px 80px 114px 114px;
+    padding: 140px 114px 114px;
     flex-wrap: wrap;
     position: relative;
     z-index: 1;
-    /* continues the purple of the last game mode, then fades to the page black */
-    background: linear-gradient(180deg, #CD00FF 0, #111111 420px);
+    background: #111111;
   }
+  /* heading on the left, buttons right next to it */
   .footer-cta .copy {
+    flex: 1 1 auto;
     display: flex;
-    flex-direction: column;
-    gap: 80px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 40px 96px;
     position: relative;
     z-index: 1;
   }
@@ -375,16 +515,6 @@
     font-weight: 800;
     font-size: 64px;
     line-height: 1.15;
-  }
-  .footer-phone {
-    width: 600px;
-    max-width: 60vw;
-    height: auto;
-    transform: rotate(0deg);
-    margin-left: -60px;
-    margin-right: -30px;
-    position: relative;
-    z-index: 2;
   }
 
   /* ---------- bottom legal bar ---------- */
@@ -440,10 +570,9 @@
     .hero-buttons { justify-content: flex-start; }
     .manager-illustration { width: min(440px, 80vw); max-width: none; margin: 24px 0 0; position: static; transform: none; align-self: center; z-index: 1; }
 
-    .footer-cta { flex-direction: column-reverse; padding: 50px 24px; text-align: left; gap: 8px; }
-    .footer-cta .copy { align-items: flex-start; gap: 32px; }
+    .footer-cta { flex-direction: column-reverse; padding: 80px 24px 50px; text-align: left; gap: 8px; }
+    .footer-cta .copy { flex-direction: column; align-items: flex-start; gap: 32px; }
     .footer-cta h2 { font-size: 32px; }
-    .footer-phone { max-width: 70vw; margin-left: 0; margin-bottom: -40px; position: static; }
 
   }
 
@@ -464,10 +593,9 @@
     .app-store img { height: 45px; }
     .manager-illustration { width: 430px; right: auto; top: auto; max-width: none; transform: translate(30px, -170px); }
 
-    .footer-cta { gap: 8px; padding: 24px 32px 64px; }
+    .footer-cta { gap: 8px; padding: 72px 32px 64px; }
     .footer-cta .copy { gap: 24px; width: 100%; }
     .footer-cta h2 { font-size: 32px; }
-    .footer-phone { width: min(400px, 92vw); max-width: 100%; margin-bottom: -100px; margin-right:-60px;}
   }
 
   /* ---------- footer: same on every page ---------- */
@@ -621,22 +749,65 @@
         </article>
 
       </div>
-      <div class="gm-fade"></div>
+    </div>
+  </section>
+
+  <!-- SQUAD -->
+  <section class="squad">
+    <div class="sq-content">
+      <div class="sq-text">
+        <h2><span>Your team.</span><span class="sq-chip">Your rules.</span></h2>
+        <p>Pick your starting five, react in real time and outsmart every opponent.</p>
+      </div>
+      <div class="sq-visual">
+        <div class="ft-pos ft-size ft-phone" style="--x: 0; --y: -0.32; --w: 903.997; --h: 445.677">
+          <div class="ft-phone-body" style="--bw: 445.677; --bh: 903.997; --r: -90deg">
+            <div class="ft-layer" style="inset: 19.23% 0 58.86% 0"><img src="squad/squad-phone-buttons.svg" alt=""></div>
+            <div class="ft-layer" style="inset: 0 0.71%"><img src="squad/squad-phone-surround.svg" alt=""></div>
+            <div class="ft-layer" style="inset: 0.12% 0.95%"><img src="squad/squad-phone-highlight.svg" alt=""></div>
+            <div class="ft-layer" style="inset: 0.58% 1.89%"><img src="squad/squad-phone-background.svg" alt=""></div>
+            <div class="ft-layer" style="inset: 0 0.71%"><img src="squad/squad-phone-antenna.svg" alt=""></div>
+            <div class="ft-phone-screen" style="inset: 1.54% 7.17% 3.12% 7.14%; --rad: 56.924"><img src="squad/squad-screen.png" alt="Squad screen in the app"></div>
+            <div class="ft-layer" style="inset: 2.68% 39.24% 95.69% 57.45%"><img src="squad/squad-phone-camera.svg" alt=""></div>
+            <div class="ft-layer" style="inset: 3.15% 44.92% 96.15% 44.92%"><img src="squad/squad-phone-speaker.svg" alt=""></div>
+          </div>
+        </div>
+        <span class="ft-pos sq-tag purple" style="--x: 187; --y: 650.68">Make subs</span>
+        <span class="ft-pos sq-tag pink" style="--x: 1006; --y: 251.68">Change<br>tactics</span>
+        <div class="ft-pos ft-size sq-arrow" style="--x: 950.4; --y: 132.7; --w: 157.2; --h: 96"><div class="sq-arrow-line" style="--t: rotate(31.41deg) scaleX(-1)"><img src="squad/squad-arrow.png" alt=""></div></div>
+        <div class="ft-pos ft-size sq-arrow" style="--x: 381; --y: 462.68; --w: 71; --h: 170"><div class="sq-arrow-line" style="--t: rotate(-67.33deg)"><img src="squad/squad-arrow.png" alt=""></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANSFERS -->
+  <section class="transfers">
+    <div class="tr-content">
+      <div class="tr-visual">
+        <div class="ft-pos ft-size tr-player left" style="--x: -160.29; --y: -83.28; --w: 1168; --h: 1677.852; --mx: 167.293; --my: -53.042; --mw: 1168; --mh: 1461.353"><img src="transfers/player-left.png" alt=""></div>
+        <div class="ft-pos ft-size tr-player right" style="--x: 376.09; --y: 192.17; --w: 1502.415; --h: 1460.685; --mx: 13.909; --my: -74.492; --mw: 1497; --mh: 1323"><img src="transfers/player-right.png" alt=""></div>
+      </div>
+      <div class="tr-text">
+        <h2>Find hidden gems. Sign the <em>stars.</em></h2>
+        <p>Scout the market, spot young talent before anyone else and bring big names to your club.</p>
+      </div>
     </div>
   </section>
 
   <!-- FOOTER CTA -->
     <section class="footer-cta">
       <div class="copy">
-        <h2>PLAY NOW<br>ON ANDROID</h2>
+        <h2>PLAY NOW<br>ON ANDROID<br>AND APPLE</h2>
         <div class="hero-buttons">
           <a href="#" class="play-now">PLAY NOW</a>
+          <a href="https://commons.wikimedia.org/wiki/File:Download_on_the_App_Store_Badge.svg" class="app-store" target="_blank" rel="noopener noreferrer">
+            <img src="app-store-badge.svg" alt="Download on the App Store">
+          </a>
           <a href="#" class="google-play">
             <img src="google-play-badge-logo-svgrepo-com.svg" alt="Get it on Google Play">
           </a>
         </div>
       </div>
-      <img class="footer-phone" src="footer.svg" alt="vFutsal Manager app screen">
     </section>
 
   <!-- BOTTOM LEGAL BAR -->
