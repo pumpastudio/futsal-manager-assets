@@ -344,8 +344,17 @@
     }
     .ft-text h2 { width: auto; font-size: clamp(28px, 8vw, 40px); }
     .ft-text p { width: auto; font-size: 16px; max-width: 440px; }
-    /* the visual keeps its Figma proportions, scaled to the screen width */
-    .ft-visual { --u: min((100vw - 16px) / 1142.683, 0.5px); align-self: center; margin-top: auto; margin-bottom: calc(100 * var(--u)); }
+    /* the visual keeps its Figma proportions, scaled to the full screen width
+       (only limited by the height, so it never runs into the text on short screens) */
+    .ft-visual {
+      --u: min(100vw / 1142.683, (100vh - 330px) / 907.513);
+      --u: min(100vw / 1142.683, (100svh - 330px) / 907.513);
+      align-self: center;
+      margin-top: auto;
+      margin-bottom: calc(100 * var(--u));
+    }
+    /* offline leagues: picture a bit higher and further left */
+    .ft-offline .ft-visual { transform: translate(calc(-120 * var(--u)), calc(-110 * var(--u))); }
   }
   /* ---------- squad section ("Your team. Your rules.") ---------- */
   .squad {
@@ -498,6 +507,11 @@
     position: relative;
     z-index: 1;
     background: #111111;
+  }
+  /* App Store + Google Play always side by side, also on phones */
+  .store-badges { display: flex; flex-wrap: nowrap; align-items: center; gap: 32px; }
+  @media (max-width: 600px) {
+    .store-badges { gap: 12px; }
   }
   /* heading on the left, buttons right next to it */
   .footer-cta .copy {
@@ -800,12 +814,14 @@
         <h2>PLAY NOW<br>ON ANDROID<br>AND APPLE</h2>
         <div class="hero-buttons">
           <a href="#" class="play-now">PLAY NOW</a>
-          <a href="https://commons.wikimedia.org/wiki/File:Download_on_the_App_Store_Badge.svg" class="app-store" target="_blank" rel="noopener noreferrer">
-            <img src="app-store-badge.svg" alt="Download on the App Store">
-          </a>
-          <a href="#" class="google-play">
-            <img src="google-play-badge-logo-svgrepo-com.svg" alt="Get it on Google Play">
-          </a>
+          <div class="store-badges">
+            <a href="https://commons.wikimedia.org/wiki/File:Download_on_the_App_Store_Badge.svg" class="app-store" target="_blank" rel="noopener noreferrer">
+              <img src="app-store-badge.svg" alt="Download on the App Store">
+            </a>
+            <a href="#" class="google-play">
+              <img src="google-play-badge-logo-svgrepo-com.svg" alt="Get it on Google Play">
+            </a>
+          </div>
         </div>
       </div>
     </section>
