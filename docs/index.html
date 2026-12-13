@@ -361,10 +361,14 @@
     .ft-practice .ft-visual { transform: translateY(calc(-70 * var(--u))); }
     /* weekly challenge: phone and coins a bit lower, the player stays where he is */
     .ft-weekly .ft-phone, .ft-weekly .ft-money { translate: 0 calc(150 * var(--u)); }
+  }
+  /* weekly challenge on phones that aren't very tall (height under 2x the width): picture a bit closer to the text */
+  @media (max-width: 900px) and (min-aspect-ratio: 1/2) {
+    .ft-weekly .ft-visual { transform: translateY(calc(-90 * var(--u))); }
     /* practice match: smaller pitch screenshot and the player moved in, so both stay on screen;
        the player sits a bit lower */
     .ft-practice .ft-shot { transform-origin: 100% 0; scale: 0.8; translate: calc(-50 * var(--u)) 0; }
-    .ft-practice .ft-player.kocic { translate: calc(250 * var(--u)) calc(110 * var(--u)); }
+    .ft-practice .ft-player.kocic { translate: calc(250 * var(--u)) calc(30 * var(--u)); }
   }
   /* ---------- squad section ("Your team. Your rules.") ---------- */
   .squad {
